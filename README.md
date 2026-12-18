@@ -1,2 +1,2 @@
 # The-Trials
-boss fight sim
+ A Boss Fight Simulator
