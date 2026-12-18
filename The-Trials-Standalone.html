@@ -4609,6 +4609,633 @@ input:checked + .slider:before { transform: translateX(20px); }
 
 
 
+/* ============================================================================
+   3D HOME-MENU BUTTON SYSTEM & REVAMPED MODALS (SETTINGS, INSTRUCTIONS, SAVE)
+   ============================================================================ */
+
+/* Global 3D Tactile Button Base */
+.btn {
+  position: relative;
+  border-radius: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, filter 0.14s ease, border-color 0.14s ease;
+  user-select: none;
+}
+
+/* 3D Hero Play Button */
+.btn-hero-play {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%) !important;
+  border: 1px solid #60a5fa !important;
+  box-shadow:
+    0 5px 0 #1e3a8a,
+    0 10px 24px rgba(37, 99, 235, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+}
+
+.btn-hero-play:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 7px 0 #1e3a8a,
+    0 14px 30px rgba(37, 99, 235, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52) !important;
+  filter: brightness(1.07);
+}
+
+.btn-hero-play:active {
+  transform: translateY(3px) !important;
+  box-shadow:
+    0 2px 0 #1e3a8a,
+    0 4px 10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Dedicated 3D Instructions Button Below Play */
+.btn-hero-instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  color: #e0f2fe;
+  background: linear-gradient(180deg, #1e293b 0%, #172033 58%, #0f172a 100%);
+  border: 1px solid rgba(96, 165, 250, 0.52);
+  box-shadow:
+    0 4px 0 #090e1a,
+    0 8px 18px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(147, 197, 253, 0.30);
+}
+
+.btn-hero-instructions:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #25344d 0%, #1a2740 58%, #121c30 100%);
+  box-shadow:
+    0 6px 0 #090e1a,
+    0 12px 24px rgba(37, 99, 235, 0.35),
+    inset 0 1px 0 rgba(191, 219, 254, 0.45);
+}
+
+.btn-hero-instructions:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #090e1a,
+    0 3px 8px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(147, 197, 253, 0.18);
+}
+
+.btn-instr-main {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.btn-instr-sub {
+  font-size: 9.5px;
+  color: #93c5fd;
+  opacity: 0.9;
+}
+
+/* 3D Home-Menu Style Primary & Secondary Buttons Across All Screens & Modals */
+.btn-primary {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 58%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1px solid #60a5fa;
+  box-shadow:
+    0 4px 0 #1e3a8a,
+    0 8px 18px rgba(37, 99, 235, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 58%, #1d4ed8 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #1e3a8a,
+    0 12px 24px rgba(37, 99, 235, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #1e3a8a,
+    0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, #273147 0%, #1c2436 58%, #141a28 100%);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  box-shadow:
+    0 4px 0 #0a0e18,
+    0 7px 15px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(180deg, #33415c 0%, #222d44 58%, #192133 100%);
+  border-color: rgba(96, 165, 250, 0.65);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #0a0e18,
+    0 10px 20px rgba(37, 99, 235, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #0a0e18,
+    0 3px 6px rgba(0, 0, 0, 0.55);
+}
+
+.btn-danger-soft {
+  background: linear-gradient(180deg, #b91c1c 0%, #991b1b 60%, #7f1d1d 100%) !important;
+  color: #fee2e2 !important;
+  border: 1px solid #f87171 !important;
+  box-shadow:
+    0 4px 0 #450a0a,
+    0 7px 16px rgba(185, 28, 28, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+}
+
+.btn-danger-soft:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.08);
+  box-shadow:
+    0 6px 0 #450a0a,
+    0 10px 22px rgba(220, 38, 38, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
+}
+
+.btn-danger-soft:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 #450a0a, 0 3px 6px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 3D Main Menu Secondary Row Buttons */
+.btn-menu-upgrades {
+  background: linear-gradient(180deg, #33274d 0%, #231b38 60%, #191329 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.52) !important;
+  box-shadow:
+    0 4px 0 #0e0a1a,
+    0 7px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(253, 230, 138, 0.25) !important;
+}
+
+.btn-menu-upgrades:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 6px 0 #0e0a1a,
+    0 10px 20px rgba(245, 158, 11, 0.28),
+    inset 0 1px 0 rgba(253, 230, 138, 0.38) !important;
+}
+
+.btn-menu-upgrades:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 #0e0a1a !important;
+}
+
+.btn-menu-save {
+  background: linear-gradient(180deg, #173a35 0%, #112b28 60%, #0b1f1d 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.52) !important;
+  box-shadow:
+    0 4px 0 #061412,
+    0 7px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(167, 243, 208, 0.25) !important;
+}
+
+.btn-menu-save:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 6px 0 #061412,
+    0 10px 20px rgba(16, 185, 129, 0.30),
+    inset 0 1px 0 rgba(167, 243, 208, 0.38) !important;
+}
+
+.btn-menu-save:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 #061412 !important;
+}
+
+.btn-menu-settings {
+  background: linear-gradient(180deg, #273248 0%, #1b2436 60%, #131926 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  box-shadow:
+    0 4px 0 #090d16,
+    0 7px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+
+.btn-menu-settings:hover {
+  transform: translateY(-2px) !important;
+  border-color: #60a5fa !important;
+  box-shadow:
+    0 6px 0 #090d16,
+    0 10px 20px rgba(37, 99, 235, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+}
+
+.btn-menu-settings:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 #090d16 !important;
+}
+
+.menu-save-status-pill {
+  background: linear-gradient(180deg, rgba(20, 46, 42, 0.94) 0%, rgba(12, 28, 28, 0.96) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.48) !important;
+  box-shadow:
+    0 3px 0 #061412,
+    0 6px 14px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(167, 243, 208, 0.25) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.14s ease !important;
+}
+
+.menu-save-status-pill:hover {
+  transform: translateY(-1px);
+  border-color: #6ee7b7 !important;
+  box-shadow:
+    0 4px 0 #061412,
+    0 8px 18px rgba(16, 185, 129, 0.32),
+    inset 0 1px 0 rgba(167, 243, 208, 0.38) !important;
+}
+
+.menu-save-status-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #061412 !important;
+}
+
+.btn-compact {
+  height: 34px !important;
+  padding: 6px 12px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.9px !important;
+}
+
+/* ============================================================================
+   REVAMPED 3D X CLOSE BUTTON (Save Data, Settings, Instructions)
+   ============================================================================ */
+.modal-close-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: #cbd5e1;
+  background: linear-gradient(180deg, #273248 0%, #1a2233 60%, #111724 100%);
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  box-shadow:
+    0 4px 0 #080c14,
+    0 6px 14px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.modal-close-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.modal-close-btn:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 60%, #991b1b 100%);
+  border-color: #fca5a5;
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #450a0a,
+    0 10px 20px rgba(239, 68, 68, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.modal-close-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #450a0a,
+    0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================================================
+   UNIFIED SANCTUM MODAL SHELL (SETTINGS, INSTRUCTIONS & SAVE DATA REVAMP)
+   ============================================================================ */
+.sanctum-modal-box {
+  position: relative;
+  background: linear-gradient(180deg, rgba(21, 27, 44, 0.98) 0%, rgba(12, 16, 28, 0.99) 100%);
+  border: 1.5px solid rgba(96, 165, 250, 0.42);
+  border-radius: 16px;
+  padding: 24px 28px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.88),
+    0 0 36px rgba(37, 99, 235, 0.18),
+    inset 0 1px 0 rgba(191, 219, 254, 0.22);
+  box-sizing: border-box;
+}
+
+.settings-modal-box {
+  width: 600px;
+}
+
+.instructions-modal-box {
+  width: 760px;
+}
+
+.sanctum-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.sanctum-modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sanctum-modal-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.25) 0%, rgba(30, 58, 138, 0.35) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.48);
+  color: #93c5fd;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.sanctum-modal-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sanctum-modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #f8fafc;
+  text-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+}
+
+.sanctum-modal-sub {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.sanctum-modal-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+/* Revamped Settings Cards & Hotkeys Grid */
+.settings-section-card {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.settings-section-heading {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  color: #60a5fa;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.16);
+}
+
+.hotkeys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+@media (max-width: 560px) {
+  .hotkeys-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hotkey-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.hotkey-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.hotkey-keys kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  color: #f8fafc;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 5px;
+  box-shadow: 0 2px 0 #090d16, inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.hotkey-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-align: right;
+}
+
+.settings-dual-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .settings-dual-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings-mini-card {
+  background: rgba(15, 23, 42, 0.72);
+  border-radius: 12px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.settings-mini-card.save-accent {
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.settings-mini-card.dlc-accent {
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.settings-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.settings-mini-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Instructions Grid Cards */
+.instructions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 680px) {
+  .instructions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.instr-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.instr-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.instr-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.instr-list strong {
+  color: #f8fafc;
+}
+
+/* Revamped Save Manager / Auto-Saved Modal (Home-Menu Matched Aesthetic) */
+.save-manager-modal-box {
+  background: linear-gradient(180deg, rgba(20, 26, 44, 0.98) 0%, rgba(11, 15, 26, 0.99) 100%) !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.45) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.9),
+    0 0 42px rgba(16, 185, 129, 0.16),
+    inset 0 1px 0 rgba(167, 243, 208, 0.24) !important;
+}
+
+.save-mgr-header-icon {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.26) 0%, rgba(6, 78, 59, 0.4) 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.5) !important;
+  box-shadow: 0 3px 0 #061412, inset 0 1px 0 rgba(167, 243, 208, 0.28);
+}
+
+.save-summary-card {
+  background: linear-gradient(180deg, rgba(23, 31, 50, 0.88) 0%, rgba(14, 19, 32, 0.92) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 3px 0 rgba(6, 10, 18, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.save-actions-primary {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.08);
+}
+
+.save-action-hero {
+  background: linear-gradient(180deg, #10b981 0%, #059669 58%, #047857 100%) !important;
+  border-color: #6ee7b7 !important;
+  box-shadow:
+    0 5px 0 #064e3b,
+    0 10px 24px rgba(16, 185, 129, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+}
+
+.save-action-hero:hover {
+  box-shadow:
+    0 7px 0 #064e3b,
+    0 14px 30px rgba(16, 185, 129, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52) !important;
+}
+
+.save-action-hero:active {
+  box-shadow:
+    0 2px 0 #064e3b,
+    0 4px 10px rgba(0, 0, 0, 0.55) !important;
+}
+
+.save-action-hero .btn-hero-sub {
+  color: #d1fae5 !important;
+}
+
+/* Wilson Mode Difficulty Card Accent */
+.diff-pip-box.diff-wilson {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(6, 182, 212, 0.16));
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #7dd3fc;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}
+
+.select-card.wilson-card.active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(186, 230, 253, 0.25);
+}
+
 </style>
 </head>
 <body>
@@ -4627,7 +5254,7 @@ input:checked + .slider:before { transform: translateX(20px); }
           <span class="save-status-icon">💾</span>
           <span id="menu-save-status-text">Auto-Saved</span>
         </button>
-        <div class="menu-top-version">5 TIERS • 4 DIFFICULTIES</div>
+        <div class="menu-top-version">5 TIERS • 5 DIFFICULTIES</div>
       </div>
 
       <!-- Centerpiece Hero & Menu Card -->
@@ -4699,6 +5326,17 @@ input:checked + .slider:before { transform: translateX(20px); }
               <span class="btn-hero-sub">Configure Trial &amp; Difficulty</span>
             </button>
 
+            <button id="btn-instructions" class="btn btn-hero-instructions" title="How to Play &amp; Ability Guide">
+              <div class="btn-hero-main btn-instr-main">
+                <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>INSTRUCTIONS</span>
+              </div>
+              <span class="btn-hero-sub btn-instr-sub">Mechanics, Paths &amp; Ability Guide</span>
+            </button>
+
             <div class="menu-secondary-row">
               <button id="btn-upgrades" class="btn btn-menu-upgrades" title="Sanctum Upgrades">
                 <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -4726,39 +5364,6 @@ input:checked + .slider:before { transform: translateX(20px); }
               </button>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Bottom Controls & Mechanics Ribbon -->
-      <div class="menu-bottom-ribbon">
-        <div class="ribbon-item">
-          <span class="ribbon-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
-          <span class="ribbon-text">Omnidirectional Move</span>
-        </div>
-        <div class="ribbon-sep"></div>
-        <div class="ribbon-item">
-          <span class="ribbon-keys"><kbd>C</kbd></span>
-          <span class="ribbon-text">Toggle Sprint</span>
-        </div>
-        <div class="ribbon-sep"></div>
-        <div class="ribbon-item">
-          <span class="ribbon-keys"><kbd>SPACE</kbd></span>
-          <span class="ribbon-text">Phase Dash <em>(Charge Meter)</em></span>
-        </div>
-        <div class="ribbon-sep"></div>
-        <div class="ribbon-item">
-          <span class="ribbon-keys"><kbd>R</kbd></span>
-          <span class="ribbon-text">Demonic Awakening</span>
-        </div>
-        <div class="ribbon-sep"></div>
-        <div class="ribbon-item">
-          <span class="ribbon-keys"><kbd>E</kbd> / <kbd>Q</kbd></span>
-          <span class="ribbon-text">Chains &amp; Powers</span>
-        </div>
-        <div class="ribbon-sep"></div>
-        <div class="ribbon-item">
-          <span class="ribbon-keys"><kbd>05:00</kbd></span>
-          <span class="ribbon-text">Survive</span>
         </div>
       </div>
     </div>
@@ -4893,9 +5498,22 @@ input:checked + .slider:before { transform: translateX(20px); }
             <div class="select-col">
               <div class="col-heading">
                 <span>2. Select Intensity</span>
-                <span class="col-heading-tag">4 Intensity Levels</span>
+                <span class="col-heading-tag">5 Intensity Levels</span>
               </div>
               <div class="select-list" id="list-difficulties">
+                <div class="select-card wilson-card" data-diff="wilson">
+                  <div class="select-card-row">
+                    <div class="diff-pip-box diff-wilson">★</div>
+                    <div class="select-card-body">
+                      <div class="card-top">
+                        <span class="card-name" style="color: #38bdf8;">Wilson Mode</span>
+                        <span class="card-badge" style="background: #0c4a6e; color: #bae6fd;">Easy Boss • Assist</span>
+                      </div>
+                      <div class="card-desc">8 Hearts • Unlimited Stamina • 2× Smaller Hitbox • Faster Dash • +1 Heart every 15s • Easy Boss.</div>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="select-card" data-diff="easy">
                   <div class="select-card-row">
                     <div class="diff-pip-box diff-easy">◆</div>
@@ -5505,89 +6123,207 @@ input:checked + .slider:before { transform: translateX(20px); }
       </div>
     </div>
 
-    <!-- SETTINGS MODAL -->
+    <!-- INSTRUCTIONS MODAL (Dedicated Guide) -->
+    <div id="modal-instructions" class="overlay-modal hidden">
+      <div class="sanctum-modal-box instructions-modal-box">
+        <div class="sanctum-modal-header">
+          <div class="sanctum-modal-header-left">
+            <div class="sanctum-modal-icon instr-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="sanctum-modal-title">INSTRUCTIONS &amp; GUIDE</h2>
+              <p class="sanctum-modal-sub">Master movement, phase dashing, and Ascension Paths to survive the 5-minute gauntlet</p>
+            </div>
+          </div>
+          <button id="btn-instructions-close" class="modal-close-btn" aria-label="Close Instructions" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="instructions-grid">
+          <div class="instr-card">
+            <div class="instr-card-title" style="color: #60a5fa;">⚡ Core Survival &amp; Movement</div>
+            <ul class="instr-list">
+              <li>Survive each Boss Trial for <strong>05:00</strong> (or defeat the boss) to earn <strong>+1 Skill Point</strong>.</li>
+              <li><strong>Phase Dash</strong> grants brief invincibility frames and shatters enemy projectiles (except Fire Elemental lasers) to charge your Transformation Meter.</li>
+              <li>Watch for green <strong>+</strong> pickups — touch them to instantly heal <strong>+1 HP</strong>.</li>
+              <li>Manage your <strong>Stamina</strong> carefully: sprinting and dashing consume stamina, and regen slows down on higher intensities.</li>
+            </ul>
+          </div>
+
+          <div class="instr-card">
+            <div class="instr-card-title" style="color: #f87171;">🔥 Demonic Path</div>
+            <ul class="instr-list">
+              <li><strong>Demonic Chains</strong>: Forge wall-to-wall chains or anchor Core Chain Stakes to block bullets and jam lasers. Crossing your own chain boosts speed (+20%).</li>
+              <li><strong>Grimoire of the Demonic</strong>: Periodically grants powerful abyssal buffs (healing contract, haste, shadow shrink, or projectile wither).</li>
+              <li><strong>Demonic Awakening</strong>: At 100% meter, transform for enhanced speed, stamina, smaller hitbox, <strong>Crimson Shockwave</strong>, and <strong>Chrono Void</strong> slow.</li>
+            </ul>
+          </div>
+
+          <div class="instr-card">
+            <div class="instr-card-title" style="color: #facc15;">✦ Celestial Path</div>
+            <ul class="instr-list">
+              <li><strong>Holy Bible</strong>: Orbits and grants divine shields, temporary blue hearts, and speed bursts.</li>
+              <li><strong>Angelic Statues</strong>: Place sacred beacons that shield and empower you nearby.</li>
+              <li><strong>Archangel Form</strong>: At 100% meter, ascend with radiant wings, projectile reflection, and tactical teleportation.</li>
+            </ul>
+          </div>
+
+          <div class="instr-card">
+            <div class="instr-card-title" style="color: #c084fc;">☠️ Nightmare &amp; Void Curse</div>
+            <ul class="instr-list">
+              <li>Each Trial offers <strong>4 Intensities</strong>: Easy, Normal, Hard, and Nightmare.</li>
+              <li>On <strong>Nightmare</strong>, the <strong>Void Curse</strong> automatically awakens at <strong>03:00 remaining</strong> OR when the boss reaches <strong>≤ 220 HP</strong>, corrupting the arena and accelerating all attacks.</li>
+              <li>Check <strong>Settings</strong> anytime for the full <strong>Controls &amp; Hotkeys</strong> reference.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sanctum-modal-footer">
+          <button id="btn-instructions-back" class="btn btn-primary" style="max-width: 240px;">
+            Back to Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS & HOTKEYS MODAL -->
     <div id="modal-settings" class="overlay-modal hidden">
-      <div class="dungeon-menu-box" style="padding: 34px 40px;">
-        <h2 class="dungeon-title" style="font-size: 24px;">Settings</h2>
+      <div class="sanctum-modal-box settings-modal-box">
+        <div class="sanctum-modal-header">
+          <div class="sanctum-modal-header-left">
+            <div class="sanctum-modal-icon settings-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 class="sanctum-modal-title">SETTINGS &amp; HOTKEYS</h2>
+              <p class="sanctum-modal-sub">Audio preferences, controls, save archives &amp; DLC packs</p>
+            </div>
+          </div>
+          <button id="btn-settings-close" class="modal-close-btn" aria-label="Close Settings" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
         <div class="settings-list">
-          <div class="setting-item">
-            <div>
-              <div class="setting-label">Sound FX</div>
-              <div class="setting-desc">Procedural audio</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="toggle-sound" checked>
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="setting-item">
-            <div>
-              <div class="setting-label">Volume</div>
-              <div class="setting-desc">Audio level</div>
-            </div>
-            <input type="range" id="slider-volume" class="range-slider" min="0" max="100" value="50">
-          </div>
-          <div class="setting-item">
-            <div>
-              <div class="setting-label">Unlock All (Dev Mode)</div>
-              <div class="setting-desc">Bypass trial &amp; Void Curse locks &amp; unlock all upgrades</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="toggle-unlock-all">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 8px; background: rgba(30, 41, 59, 0.45); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 8px; padding: 12px 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
+          <!-- Audio & Gameplay Section -->
+          <div class="settings-section-card">
+            <div class="settings-section-heading">AUDIO &amp; GAMEPLAY</div>
+            <div class="setting-item">
               <div>
-                <div class="setting-label" style="color: #34d399;">Progress &amp; Save Archives</div>
-                <div class="setting-desc">Auto-save is active for all trials, unlocks, and upgrades</div>
+                <div class="setting-label">Sound FX</div>
+                <div class="setting-desc">Procedural laser, dash &amp; boss audio</div>
               </div>
-              <span id="settings-save-pill" class="save-status-pill-small">💾 Synced</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-sound" checked>
+                <span class="slider"></span>
+              </label>
             </div>
-            <div style="display: flex; gap: 8px; margin-top: 4px;">
-              <button id="btn-settings-save-now" class="btn btn-primary" style="flex: 1; height: 34px; font-size: 11px; padding: 6px 10px;">💾 Save Now</button>
-              <button id="btn-settings-open-save" class="btn btn-secondary" style="flex: 1; height: 34px; font-size: 11px; padding: 6px 10px;">Manage Archives</button>
-            </div>
-          </div>
-          <div class="setting-item" style="flex-direction: column; align-items: stretch; gap: 8px; background: rgba(30, 20, 35, 0.5); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 8px; padding: 12px 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="setting-item">
               <div>
-                <div class="setting-label" style="color: #fca5a5;">Unlockable DLC Packs</div>
-                <div class="setting-desc">Load a separate DLC file (e.g. The-Trials-Altar-DLC.js)</div>
+                <div class="setting-label">Master Volume</div>
+                <div class="setting-desc">Adjust sound effect level</div>
               </div>
-              <span id="dlc-status-pill" class="save-status-pill-small" style="color: #94a3b8; border-color: rgba(148,163,184,0.3);">None Loaded</span>
+              <input type="range" id="slider-volume" class="range-slider" min="0" max="100" value="50">
             </div>
-            <div style="display: flex; gap: 8px; margin-top: 4px;">
-              <input type="file" id="input-dlc-file" accept=".js" style="display: none;">
-              <button id="btn-dlc-load" class="btn btn-primary" style="flex: 1; height: 34px; font-size: 11px; padding: 6px 10px; background: linear-gradient(135deg, #991b1b, #dc2626); border-color: #f87171;">📦 Load DLC File (.js)</button>
-              <button id="btn-dlc-clear" class="btn btn-secondary" style="height: 34px; font-size: 11px; padding: 6px 12px;">Unload</button>
+            <div class="setting-item">
+              <div>
+                <div class="setting-label">Unlock All (Sandbox Toggle)</div>
+                <div class="setting-desc">Bypass trial locks &amp; unlock all skill tree upgrades</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-unlock-all">
+                <span class="slider"></span>
+              </label>
             </div>
           </div>
-          <div class="setting-item" style="flex-direction: column; align-items: flex-start; gap: 8px;">
-            <div class="setting-label" style="color: #fbbf24;">Instructions &amp; Ability Guide</div>
-            <div class="setting-desc" style="line-height: 1.6; color: #cbd5e1; font-size: 11px;">
-              <strong>Movement &amp; Core:</strong><br>
-              • <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows: Move • <kbd>C</kbd>: <strong>Toggle Sprint</strong> (+25% Speed)<br>
-              • <kbd>SPACE</kbd>: Phase Dash (0.2s I-Frames, absorbs projectiles for Demonic Charge)<br><br>
-              <strong>Demonic Chains (Branch Upgrade):</strong><br>
-              • Stand still near any arena wall or press <kbd>E</kbd> to begin forging a Demon Chain (grants a 3 HP Forging Shield).<br>
-              • Move to stretch the chain; press <kbd>E</kbd> near a wall to lock it, or press <kbd>Q</kbd> anywhere to anchor into a Core Chain Stake (3 HP).<br>
-              • Chains block bullets &amp; jam lasers with a glowing <span style="color:#ef4444;font-weight:bold;">✖</span>. Crossing an active chain gives +20% Speed.<br><br>
-              <strong>Grimoire of the Demonic:</strong><br>
-              • Opens every 7s. Buffs include Demonic Contract (+1 Heart healed, 120% Hitbox for 6s), Abyssal Haste, Shadow Shrink, and Wither Projectiles.<br><br>
-              <strong>Demonic Awakening (Transformation):</strong><br>
-              • Dash into projectiles to charge Demonic Meter (+2-3% per projectile, meter in top-right and bottom-left).<br>
-              • At 100%, press <kbd>R</kbd> to transform! Gains curved horns, rippling red aura, +20% speed, +20% stamina, +10% regen, -30% hitbox.<br>
-              • Demonic Form drains 1.5%/s; dashing through projectiles regains +1%. Untransforms below 20%.<br>
-              • <kbd>E</kbd>: <strong>Crimson Shockwave</strong> (Costs 17%, 8s CD) — destroys all projectiles around you.<br>
-              • <kbd>Q</kbd>: <strong>Chrono Void</strong> (Costs 22%, 15s CD) — slows all projectiles and boss attack speed by 50% for 6s.
+
+          <!-- Controls & Hotkeys Section (Moved from Home Menu Ribbon) -->
+          <div class="settings-section-card">
+            <div class="settings-section-heading">CONTROLS &amp; HOTKEYS</div>
+            <div class="hotkeys-grid">
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑↓←→</kbd></span>
+                <span class="hotkey-label">Move</span>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>SPACE</kbd></span>
+                <span class="hotkey-label">Phase Dash (I-Frames)</span>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>C</kbd></span>
+                <span class="hotkey-label">Toggle Sprint (+25%)</span>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>R</kbd></span>
+                <span class="hotkey-label">Awakening / Transform</span>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>E</kbd></span>
+                <span class="hotkey-label">Chains / Shockwave / Reflect</span>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>Q</kbd></span>
+                <span class="hotkey-label">Stake / Chrono Void / Teleport</span>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd></span>
+                <span class="hotkey-label">Phantasm Armor Skills</span>
+              </div>
+              <div class="hotkey-row">
+                <span class="hotkey-keys"><kbd>ESC</kbd></span>
+                <span class="hotkey-label">Pause / Close Menu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Save Archives & DLC Row -->
+          <div class="settings-dual-cards">
+            <div class="settings-mini-card save-accent">
+              <div class="settings-mini-top">
+                <span class="setting-label" style="color: #34d399;">Save Archives</span>
+                <span id="settings-save-pill" class="save-status-pill-small">💾 Synced</span>
+              </div>
+              <div class="setting-desc">Auto-save is active for all trials &amp; upgrades</div>
+              <div class="settings-mini-actions">
+                <button id="btn-settings-save-now" class="btn btn-primary btn-compact">Save Now</button>
+                <button id="btn-settings-open-save" class="btn btn-secondary btn-compact">Manage</button>
+              </div>
+            </div>
+
+            <div class="settings-mini-card dlc-accent">
+              <div class="settings-mini-top">
+                <span class="setting-label" style="color: #fca5a5;">Unlockable DLC</span>
+                <span id="dlc-status-pill" class="save-status-pill-small" style="color: #94a3b8; border-color: rgba(148,163,184,0.3);">None</span>
+              </div>
+              <div class="setting-desc">Load a separate DLC file (.js)</div>
+              <div class="settings-mini-actions">
+                <input type="file" id="input-dlc-file" accept=".js" style="display: none;">
+                <button id="btn-dlc-load" class="btn btn-danger-soft btn-compact">Load DLC</button>
+                <button id="btn-dlc-clear" class="btn btn-secondary btn-compact">Unload</button>
+              </div>
             </div>
           </div>
         </div>
-        <button id="btn-settings-back" class="btn btn-secondary">
-          Back
-        </button>
+
+        <div class="sanctum-modal-footer">
+          <button id="btn-settings-back" class="btn btn-secondary" style="max-width: 240px;">
+            Back
+          </button>
+        </div>
       </div>
     </div>
 
@@ -5762,7 +6498,12 @@ input:checked + .slider:before { transform: translateX(20px); }
               <p class="dungeon-subtitle" style="text-align: left; margin: 3px 0 0; color: #94a3b8; font-size: 11.5px;">All trial unlocks, difficulty medals, challenges, and Ascension Upgrades persist automatically</p>
             </div>
           </div>
-          <button id="btn-save-mgr-close" class="modal-close-btn" title="Close Archives">&times;</button>
+          <button id="btn-save-mgr-close" class="modal-close-btn" aria-label="Close Archives" title="Close Archives">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
         </div>
 
         <!-- 4 Stats Summary Cards -->
@@ -6015,17 +6756,31 @@ class SoundManager {
     if (!this.ctx) return;
     try {
       const now = this.ctx.currentTime;
+      // Sharp high-pitched laser chirp
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(540, now);
-      osc.frequency.exponentialRampToValueAtTime(120, now + 0.06);
-      gain.gain.setValueAtTime(0.16 * this.volume, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.frequency.setValueAtTime(2250, now);
+      osc.frequency.exponentialRampToValueAtTime(720, now + 0.065);
+      gain.gain.setValueAtTime(0.11 * this.volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.068);
       osc.connect(gain);
       gain.connect(this.ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.06);
+      osc.stop(now + 0.072);
+
+      // Crisp upper harmonic laser ping
+      const ping = this.ctx.createOscillator();
+      const pGain = this.ctx.createGain();
+      ping.type = 'triangle';
+      ping.frequency.setValueAtTime(3400, now);
+      ping.frequency.exponentialRampToValueAtTime(1400, now + 0.042);
+      pGain.gain.setValueAtTime(0.075 * this.volume, now);
+      pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      ping.connect(pGain);
+      pGain.connect(this.ctx.destination);
+      ping.start(now);
+      ping.stop(now + 0.048);
     } catch (e) {}
   }
 
@@ -6658,7 +7413,9 @@ class SoundManager {
   }
 
   playPlayerDeath() {
-    if (!this.ctx || this.muted) return;
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
     try {
       const now = this.ctx.currentTime;
       // 1. Deep impact thud on lethal hit
@@ -6832,6 +7589,130 @@ class Arena {
   }
 }
 
+// ============================================================================
+// SHARED BULLET DISAPPEAR / POP VFX ENGINE
+// Plays crisp shrink-pop, dissipation ring & micro-shard scatter whenever any
+// bullet hits a wall, expires, hits a shield/safe-zone, or is dash-destroyed.
+// ============================================================================
+class BulletVFX {
+  constructor() {
+    this.pops = [];
+    this.sparks = [];
+  }
+
+  reset() {
+    this.pops = [];
+    this.sparks = [];
+  }
+
+  spawnPop(x, y, radius = 10, color = '#f97316', coreColor = '#fef08a') {
+    if (x === undefined || y === undefined) return;
+    if (this.pops.length > 90) this.pops.shift();
+    this.pops.push({
+      x,
+      y,
+      radius: Math.max(5, Math.min(36, radius)),
+      color,
+      coreColor,
+      timer: 0,
+      duration: 0.22
+    });
+
+    const count = radius >= 16 ? 7 : 5;
+    for (let i = 0; i < count; i++) {
+      if (this.sparks.length > 220) this.sparks.shift();
+      const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.6;
+      const spd = 55 + Math.random() * 115;
+      this.sparks.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 1.8 + Math.random() * 2.4,
+        rot: Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() - 0.5) * 14,
+        color: i % 2 === 0 ? color : coreColor,
+        life: 0.18 + Math.random() * 0.14,
+        maxLife: 0.32
+      });
+    }
+  }
+
+  update(dt) {
+    for (let i = this.pops.length - 1; i >= 0; i--) {
+      const p = this.pops[i];
+      p.timer += dt;
+      if (p.timer >= p.duration) this.pops.splice(i, 1);
+    }
+
+    const drag = Math.pow(0.08, dt);
+    for (let i = this.sparks.length - 1; i >= 0; i--) {
+      const s = this.sparks[i];
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.vx *= drag;
+      s.vy *= drag;
+      s.rot += s.rotSpd * dt;
+      s.life -= dt;
+      if (s.life <= 0) this.sparks.splice(i, 1);
+    }
+  }
+
+  draw(ctx, camera) {
+    if (this.pops.length === 0 && this.sparks.length === 0) return;
+    ctx.save();
+    ctx.translate(camera.x, camera.y);
+
+    // 1. Expanding dissipation rings + shrinking implosion core
+    for (const p of this.pops) {
+      const t = Math.max(0, Math.min(1, p.timer / p.duration));
+      const easeOut = 1 - Math.pow(1 - t, 3);
+      const ringR = p.radius * (0.75 + easeOut * 1.45);
+      const alpha = 1 - t;
+
+      // Outer thin expanding ring
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.85;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = Math.max(0.8, 2.8 * (1 - t));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Shrinking core flash (snaps up briefly then collapses to 0)
+      if (t < 0.65) {
+        const coreT = t / 0.65;
+        const coreScale = coreT < 0.25 ? (0.85 + (coreT / 0.25) * 0.35) : (1.2 * (1 - (coreT - 0.25) / 0.75));
+        ctx.globalAlpha = (1 - coreT) * 0.9;
+        ctx.fillStyle = p.coreColor;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.5, p.radius * 0.68 * coreScale), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 2. Micro-shards / sparks
+    for (const s of this.sparks) {
+      const pct = Math.max(0, s.life / s.maxLife);
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.rot);
+      ctx.globalAlpha = pct;
+      ctx.fillStyle = s.color;
+      const sz = s.size * (0.4 + pct * 0.6);
+      ctx.fillRect(-sz, -sz * 0.55, sz * 2, sz * 1.1);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.bulletVFX = new BulletVFX();
+}
+
 </script>
   <script>
 // Rigid Blue Circle Player Model for Dungeon Arena (Faster Movement + Longer Dash + I-Frames)
@@ -6942,8 +7823,14 @@ class Player {
     this.dashSpeed = 1150;  // Scaled up for fast burst
     this.dashCooldown = 0.35;
     this.dashCooldownTimer = 0;
+    this.isWilsonMode = false;
+    this.wilsonHealTimer = 15.0;
     this.dashDirX = 0;
     this.dashDirY = 0;
+    this.moveTrail = [];
+    this.dashBursts = [];
+    this.moveAnimPhase = 0;
+    this.wasDashing = false;
     this.dashShieldRadius = 22; // Small protective shield around player during dash
     this.dashShieldFlashTimer = 0;
     this.staminaRegenOnLaserDash = 35;
@@ -7036,7 +7923,10 @@ class Player {
     this.isDowned = false;
     this.reviveTimer = 0;
     this.dashTimer = 0;
+    this.dashCooldown = 0.35;
     this.dashCooldownTimer = 0;
+    this.isWilsonMode = false;
+    this.wilsonHealTimer = 15.0;
     this.invulnerableTimer = 0;
     this.staminaDelayTimer = 0;
     this.deathCause = null;
@@ -7443,7 +8333,7 @@ class Player {
 
     // 1. Destroy standard projectile arrays across all bosses
     const projArrayNames = [
-      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs',
+      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs', 'waveBolts', 'emberDisks', 'clusterBombs', 'homingSparks',
       'flamethrowerParticles', 'fireDudes',
       'boulders', 'rockPetals',
       'bouncingBalls', 'cards', 'rocketGuys', 'soldierBullets', 'maskBullets',
@@ -7457,6 +8347,9 @@ class Player {
         if (!p || p.x === undefined || p.y === undefined) continue;
         const pR = p.radius || p.size || 14;
         if (Math.hypot(this.x - p.x, this.y - p.y) < shieldR + pR) {
+          if (window.bulletVFX) {
+            window.bulletVFX.spawnPop(p.x, p.y, pR, '#38bdf8', '#ffffff');
+          }
           if (boss.spawnExplosion) {
             boss.spawnExplosion(p.x, p.y, '#38bdf8');
           }
@@ -7633,7 +8526,7 @@ class Player {
     if (!boss || !boss.active) return;
 
     const projArrayNames = [
-      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs',
+      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs', 'waveBolts', 'emberDisks', 'clusterBombs', 'homingSparks',
       'flamethrowerParticles', 'fireDudes',
       'boulders', 'rockPetals',
       'bouncingBalls', 'cards', 'rocketGuys', 'soldierBullets', 'maskBullets',
@@ -7710,6 +8603,7 @@ class Player {
               const pR = p.radius || p.size || 12;
               const distSw = Math.hypot(p.x - sw.x, p.y - sw.y);
               if (Math.abs(distSw - sw.currentRadius) <= pR + 24 || distSw <= sw.currentRadius) {
+                if (window.bulletVFX) window.bulletVFX.spawnPop(p.x, p.y, pR, '#dc2626', '#fecaca');
                 if (boss.spawnExplosion) boss.spawnExplosion(p.x, p.y, '#dc2626');
                 arr.splice(i, 1);
                 this.demonicMeter = Math.min(100, this.demonicMeter + 1.0);
@@ -8394,7 +9288,7 @@ class Player {
     };
 
     const projArrayNames = [
-      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs',
+      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs', 'waveBolts', 'emberDisks', 'clusterBombs', 'homingSparks',
       'flamethrowerParticles', 'fireDudes',
       'boulders', 'rockPetals',
       'bouncingBalls', 'cards', 'rocketGuys', 'soldierBullets', 'maskBullets',
@@ -8424,6 +9318,7 @@ class Player {
             if (!p || p.x === undefined || p.y === undefined) continue;
             const pR = p.radius || p.size || 12;
             if (Math.hypot(p.x - st.x, p.y - st.y) <= st.radius + pR) {
+              if (window.bulletVFX) window.bulletVFX.spawnPop(p.x, p.y, pR, '#ef4444', '#fecaca');
               arr.splice(i, 1);
               stakeHit = true;
               break;
@@ -8689,6 +9584,28 @@ class Player {
     }
     if (this.isPhantasmArmorActive) {
       // Phantasm Armor manifests as 3 flying shields orbiting the player; agile hitbox preserved!
+    }
+    if (this.isWilsonMode) {
+      currentRadius *= 0.5; // Wilson Mode: 2x smaller hitbox (visual model stays normal 7px!)
+      this.dashCooldown = 0.15;
+      this.stamina = this.maxStamina;
+      this.isExhausted = false;
+
+      // Wilson Mode: Auto-heal +1 heart every 15 seconds
+      this.wilsonHealTimer -= dt;
+      if (this.wilsonHealTimer <= 0) {
+        this.wilsonHealTimer = 15.0;
+        if (this.health > 0 && this.health < this.maxHealth) {
+          this.health = Math.min(this.maxHealth, this.health + 1);
+          if (window.bulletVFX) {
+            window.bulletVFX.spawnPop(this.x, this.y, 18, '#34d399', '#ecfdf5');
+          }
+          if (window.sounds) {
+            if (window.sounds.playHolyChime) window.sounds.playHolyChime();
+            else if (window.sounds.playInvincibleChime) window.sounds.playInvincibleChime();
+          }
+        }
+      }
     }
     this.radius = currentRadius;
 
@@ -8969,6 +9886,51 @@ class Player {
       const bounds = arena.constrainCircle(this.x, this.y, this.radius);
       this.x = bounds.x;
       this.y = bounds.y;
+    }
+
+    // Update moving animation phase, motion trail & dash sonic rings
+    const curSpd = Math.hypot(this.vx, this.vy);
+    if (!this.moveTrail) this.moveTrail = [];
+    if (!this.dashBursts) this.dashBursts = [];
+    this.moveAnimPhase = (this.moveAnimPhase || 0) + dt * (curSpd > 25 ? (this.isSprinting ? 14 : 9) : 3.5);
+
+    if (this.isDashing && !this.wasDashing) {
+      this.dashBursts.push({
+        x: this.x,
+        y: this.y,
+        angle: Math.atan2(this.dashDirY || 0, this.dashDirX || 1),
+        radius: 6,
+        maxRadius: 30,
+        alpha: 0.9
+      });
+    }
+    this.wasDashing = Boolean(this.isDashing);
+
+    if (curSpd > 30 || this.isDashing) {
+      const lastPt = this.moveTrail[this.moveTrail.length - 1];
+      const distFromLast = lastPt ? Math.hypot(this.x - lastPt.x, this.y - lastPt.y) : 999;
+      if (distFromLast >= (this.isDashing ? 5 : 9)) {
+        this.moveTrail.push({
+          x: this.x,
+          y: this.y,
+          life: this.isDashing ? 0.24 : (this.isSprinting ? 0.20 : 0.14),
+          maxLife: this.isDashing ? 0.24 : (this.isSprinting ? 0.20 : 0.14),
+          isDash: Boolean(this.isDashing),
+          angle: Math.atan2(this.vy, this.vx)
+        });
+        if (this.moveTrail.length > 16) this.moveTrail.shift();
+      }
+    }
+
+    for (let i = this.moveTrail.length - 1; i >= 0; i--) {
+      this.moveTrail[i].life -= dt;
+      if (this.moveTrail[i].life <= 0) this.moveTrail.splice(i, 1);
+    }
+    for (let i = this.dashBursts.length - 1; i >= 0; i--) {
+      const db = this.dashBursts[i];
+      db.radius += dt * 135;
+      db.alpha = Math.max(0, 1 - db.radius / db.maxRadius);
+      if (db.alpha <= 0.02) this.dashBursts.splice(i, 1);
     }
 
     // Facing angle
@@ -9626,12 +10588,58 @@ class Player {
 
     // Crisp shadow (model is full size 7px, not shrunk by Demonic Form hitbox reduction)
     const modelRadius = 7 * ((this.hasGrimoire && this.grimoireBuff === 'size_decrease' && this.grimoireBuffTimer > 0) ? 0.60 : 1.0);
+    const curSpeed = Math.hypot(this.vx || 0, this.vy || 0);
+    const moveRatio = Math.min(1, curSpeed / 360);
+    const moveAngle = curSpeed > 15 ? Math.atan2(this.vy, this.vx) : (this.angle || 0);
+    const activeThemeColor = this.isPhantasmArmorActive
+      ? '#a855f7'
+      : (this.isDemonicFormActive ? '#ef4444' : (this.isArchangelFormActive ? '#facc15' : (this.bodyColor || '#38bdf8')));
+
+    // 0a. Draw Dash Sonic Burst Rings
+    if (this.dashBursts && this.dashBursts.length > 0) {
+      for (const db of this.dashBursts) {
+        ctx.save();
+        ctx.translate(db.x, db.y);
+        ctx.rotate(db.angle);
+        ctx.globalAlpha = db.alpha * 0.85;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.2 * db.alpha;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, db.radius * 0.52, db.radius, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = activeThemeColor;
+        ctx.lineWidth = 1.4 * db.alpha;
+        ctx.beginPath();
+        ctx.ellipse(-3, 0, db.radius * 0.35, db.radius * 0.78, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 0b. Draw Tapered Movement & Dash Afterimage Ribbon
+    if (this.moveTrail && this.moveTrail.length > 1) {
+      ctx.save();
+      for (let i = 0; i < this.moveTrail.length; i++) {
+        const pt = this.moveTrail[i];
+        const pct = Math.max(0, pt.life / pt.maxLife);
+        const r = modelRadius * (0.35 + pct * (pt.isDash ? 0.72 : 0.45));
+        ctx.globalAlpha = pct * (pt.isDash ? 0.48 : 0.28);
+        ctx.fillStyle = pt.isDash ? '#e0f2fe' : activeThemeColor;
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.angle + Math.PI / 4);
+        ctx.fillRect(-r * 0.75, -r * 0.75, r * 1.5, r * 1.5);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
     ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
     ctx.beginPath();
-    ctx.ellipse(this.x, this.y + 2, modelRadius * 0.95, modelRadius * 0.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(this.x, this.y + 3, modelRadius * (0.95 + moveRatio * 0.15), modelRadius * 0.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Player Circle
+    // Player Entity (with Dynamic Velocity Squash-and-Stretch Moving Animation!)
     ctx.save();
     ctx.translate(this.x, this.y);
 
@@ -9640,6 +10648,18 @@ class Player {
       if (Math.floor(this.invulnerableTimer * 18) % 2 === 0) {
         ctx.globalAlpha = 0.3;
       }
+    }
+
+    // Directional stretch when moving/dashing, gentle breathing when idle
+    if (curSpeed > 18 || this.isDashing) {
+      const stretchX = 1.0 + moveRatio * (this.isDashing ? 0.36 : 0.16);
+      const stretchY = 1.0 - moveRatio * (this.isDashing ? 0.24 : 0.11);
+      ctx.rotate(moveAngle);
+      ctx.scale(stretchX, stretchY);
+      ctx.rotate(-moveAngle);
+    } else {
+      const breath = 1.0 + Math.sin(this.moveAnimPhase || 0) * 0.045;
+      ctx.scale(breath, breath);
     }
 
     if (this.isDemonicFormActive) {
@@ -9777,17 +10797,72 @@ class Player {
       ctx.fill();
       ctx.restore();
     } else {
-      // Solid player body circle (customizable for P1 Sapphire / P2 Jade)
-      ctx.fillStyle = this.bodyColor || '#2563eb';
+      // Revamped Faceted Sapphire Cube/Prism Model with Animated Moving Fins
+      const bodyFill = this.bodyColor || '#2563eb';
+      const coreFill = this.coreColor || '#bae6fd';
+      const spinRot = curSpeed > 18 ? moveAngle : (this.moveAnimPhase || 0) * 0.35;
+
+      // Subtle thruster wake chevron behind cube when moving
+      if (curSpeed > 25) {
+        ctx.save();
+        ctx.rotate(moveAngle);
+        const wakeLen = 5 + moveRatio * (this.isSprinting ? 7 : 4) + Math.sin((this.moveAnimPhase || 0) * 2) * 1.5;
+        ctx.fillStyle = this.isSprinting ? 'rgba(125, 211, 252, 0.72)' : 'rgba(96, 165, 250, 0.48)';
+        ctx.beginPath();
+        ctx.moveTo(-modelRadius * 0.7, -modelRadius * 0.55);
+        ctx.lineTo(-modelRadius - wakeLen, 0);
+        ctx.lineTo(-modelRadius * 0.7, modelRadius * 0.55);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Outer beveled diamond-octagon armor shell
+      ctx.save();
+      ctx.rotate(spinRot);
+      const r = modelRadius * 1.06;
+      const c = r * 0.46;
+      ctx.fillStyle = bodyFill;
+      ctx.strokeStyle = '#93c5fd';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(0, 0, modelRadius, 0, Math.PI * 2);
+      ctx.moveTo(r, -c);
+      ctx.lineTo(r, c);
+      ctx.lineTo(c, r);
+      ctx.lineTo(-c, r);
+      ctx.lineTo(-r, c);
+      ctx.lineTo(-r, -c);
+      ctx.lineTo(-c, -r);
+      ctx.lineTo(c, -r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Forward directional visor accent
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath();
+      ctx.moveTo(r * 0.85, 0);
+      ctx.lineTo(r * 0.28, -r * 0.35);
+      ctx.lineTo(r * 0.28, r * 0.35);
+      ctx.closePath();
       ctx.fill();
 
-      // Inner bright core dot
-      ctx.fillStyle = this.coreColor || '#93c5fd';
+      // Pulsing inner arcane core diamond
+      const corePulse = 0.44 + Math.sin((this.moveAnimPhase || 0) * 1.6) * 0.07;
+      ctx.fillStyle = coreFill;
       ctx.beginPath();
-      ctx.arc(0, 0, modelRadius * 0.45, 0, Math.PI * 2);
+      ctx.moveTo(0, -r * corePulse);
+      ctx.lineTo(r * corePulse, 0);
+      ctx.lineTo(0, r * corePulse);
+      ctx.lineTo(-r * corePulse, 0);
+      ctx.closePath();
       ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.19, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     // White border indicator during dash i-frames
@@ -10670,7 +11745,7 @@ class Player {
     if (!boss || !boss.active) return;
     const reflectRadius = 190;
     const projArrayNames = [
-      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs',
+      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs', 'waveBolts', 'emberDisks', 'clusterBombs', 'homingSparks',
       'flamethrowerParticles', 'fireDudes',
       'boulders', 'rockPetals',
       'bouncingBalls', 'cards', 'rocketGuys', 'soldierBullets', 'maskBullets',
@@ -10865,7 +11940,7 @@ class Player {
     if (!boss || !boss.active) return;
 
     const projArrayNames = [
-      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs',
+      'fireballs', 'bouncingFireballs', 'minigunBullets', 'magmaGlobs', 'waveBolts', 'emberDisks', 'clusterBombs', 'homingSparks',
       'flamethrowerParticles', 'fireDudes',
       'boulders', 'rockPetals',
       'bouncingBalls', 'cards', 'rocketGuys', 'soldierBullets', 'maskBullets',
@@ -12017,7 +13092,7 @@ class Player {
     // Empty all attack/projectile/laser/minion/hazard arrays across all 5 bosses
     const attackArrays = [
       // Fire Elemental
-      'fireballs', 'bouncingFireballs', 'eruptionZones', 'magmaGlobs',
+      'fireballs', 'bouncingFireballs', 'eruptionZones', 'magmaGlobs', 'waveBolts', 'emberDisks', 'clusterBombs', 'homingSparks',
       'flamethrowerParticles', 'minigunBullets', 'arenaLasers', 'fireDudes', 'fireballSummons',
       // Rock Golem
       'rockWalls', 'pendingWallWaves', 'boulders', 'shockwaveRings',
@@ -12824,6 +13899,11 @@ class FireElemental {
     this.arenaLasers = [];
     this.fireDudes = []; // Little Fire Minions
     this.fireballSummons = []; // Catalyst Fireball Summons that upgrade on hitting boss attacks
+    this.waveBolts = []; // Sine-wave flame serpents
+    this.emberDisks = []; // Curving bladed ember chakrams
+    this.clusterBombs = []; // Splitting nova bombs
+    this.homingSparks = []; // Lock-on diamond seeker darts
+    this.orbLasers = []; // Lasers fired by bouncing fireball summons
     this.particles = [];
 
     // Active continuous attack states
@@ -12877,6 +13957,11 @@ class FireElemental {
     this.arenaLasers = [];
     this.fireDudes = [];
     this.fireballSummons = [];
+    this.waveBolts = [];
+    this.emberDisks = [];
+    this.clusterBombs = [];
+    this.homingSparks = [];
+    this.orbLasers = [];
     this.hasSpawnedOriginalSummon = false;
     this.particles = [];
     this.laser = null;
@@ -12942,19 +14027,23 @@ class FireElemental {
       this.startFireballSummon(player);
     }
 
-    // Base attack pool heavily weighted towards lasers (laser, arenaLasers, rotatingLasers)
+    // Diverse projectile + balanced medium-beam laser attack pool
     let attackPool = [
-      'arenaLasers', 'arenaLasers', 'arenaLasers',
-      'laser', 'laser', 'laser',
+      'laser', 'laser',
       'rotatingLasers', 'rotatingLasers',
       'minigun',
       'spread',
+      'bouncing',
+      'waveBolts', 'waveBolts',
+      'emberDisks', 'emberDisks',
+      'clusterBombs',
+      'homingSparks',
       'eruption'
     ];
 
-    // On Hard, Nightmare, and Void, add extra laser barrage potential
+    // On Hard, Nightmare, and Void, add extra laser & projectile barrage variety
     if (this.difficulty === 'hard' || this.difficulty === 'nightmare' || this.isVoid) {
-      attackPool.push('arenaLasers', 'rotatingLasers', 'laser');
+      attackPool.push('rotatingLasers', 'laser', 'waveBolts', 'clusterBombs');
     }
 
     if (this.isVoid) {
@@ -12986,7 +14075,8 @@ class FireElemental {
     // Fallback if pool didn't have enough distinct attacks
     if (chosen.length < layerCount) {
       const allTypes = [
-        'laser', 'arenaLasers', 'rotatingLasers', 'minigun', 'spread', 'eruption',
+        'laser', 'rotatingLasers', 'minigun', 'spread', 'bouncing',
+        'waveBolts', 'emberDisks', 'clusterBombs', 'homingSparks', 'eruption',
         ...(this.remainingTime <= 240 ? ['ringWave'] : []),
         ...(this.remainingTime <= 120 ? ['fireDudes'] : []),
         ...(this.isVoid ? ['flamethrower'] : [])
@@ -13026,6 +14116,14 @@ class FireElemental {
       this.startRotatingLasers(player);
     } else if (attack === 'flamethrower') {
       this.startFlamethrower(player);
+    } else if (attack === 'waveBolts') {
+      this.startWaveBolts(player);
+    } else if (attack === 'emberDisks') {
+      this.startEmberDisks(player);
+    } else if (attack === 'clusterBombs') {
+      this.startClusterBombs(player);
+    } else if (attack === 'homingSparks') {
+      this.startHomingSparks(player);
     } else if (attack === 'fireballSummon') {
       this.startFireballSummon(player);
     }
@@ -13043,7 +14141,7 @@ class FireElemental {
     const startAngle = angleToPlayer - spreadAngle / 2;
     const step = spreadAngle / (count - 1);
 
-    if (window.sounds) window.sounds.playClick();
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
 
     for (let i = 0; i < count; i++) {
       const a = startAngle + i * step;
@@ -13054,7 +14152,7 @@ class FireElemental {
         vx: Math.cos(a) * spd,
         vy: Math.sin(a) * spd,
         radius: this.isVoid ? 20 : 18,
-        life: 4.5,
+        life: 16.0,
         isVoid: this.isVoid
       });
     }
@@ -13069,7 +14167,7 @@ class FireElemental {
     if (this.difficulty === 'easy') count = 2;
     else if (this.difficulty === 'nightmare' || this.isVoid) count = 4;
 
-    if (window.sounds) window.sounds.playClick();
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
 
     for (let i = 0; i < count; i++) {
       const a = baseAngle + (i - (count - 1) / 2) * 0.48;
@@ -13081,7 +14179,7 @@ class FireElemental {
         vy: Math.sin(a) * spd,
         radius: 22,
         bouncesLeft: this.isVoid ? 5 : 4,
-        life: 6.5,
+        life: 16.0,
         isVoid: this.isVoid
       });
     }
@@ -13093,82 +14191,94 @@ class FireElemental {
     const timeProg = Math.max(0, Math.min(1, (300 - (this.remainingTime ?? 300)) / 300));
     const hpProg = (this.maxHealth > 0) ? Math.max(0, Math.min(1, 1 - (this.health / this.maxHealth))) : 0;
     const p = Math.max(timeProg, hpProg);
-    const vCount = Math.min(12, this.laserVolleyCount || 0);
-    return 1.50 * Math.pow(2.40, p) * Math.pow(1.07, vCount) * (this.isVoid ? 1.32 : 1.0);
+    const vCount = Math.min(10, this.laserVolleyCount || 0);
+    // Balanced scaling per difficulty (fair & learnable on Easy, intense on Nightmare/Void)
+    if (this.difficulty === 'easy') return 1.00 * Math.pow(1.40, p) * Math.pow(1.03, Math.min(6, vCount));
+    if (this.difficulty === 'normal') return 1.15 * Math.pow(1.65, p) * Math.pow(1.04, Math.min(8, vCount));
+    if (this.difficulty === 'hard') return 1.28 * Math.pow(1.90, p) * Math.pow(1.05, vCount);
+    return 1.40 * Math.pow(2.15, p) * Math.pow(1.06, vCount) * (this.isVoid ? 1.25 : 1.0);
   }
 
   getVariedLaserWidth(baseWidth) {
+    // Only used for randomly appearing lasers (NOT boss-origin lasers!)
     const roll = Math.random();
     let mult = 1.0;
-    if (roll < 0.30) mult = 0.44 + Math.random() * 0.16;      // Razor sniper laser
+    if (roll < 0.30) mult = 0.45 + Math.random() * 0.16;      // Razor sniper laser
     else if (roll < 0.65) mult = 0.85 + Math.random() * 0.22; // Standard beam
-    else if (roll < 0.88) mult = 1.25 + Math.random() * 0.26; // Heavy beam
-    else mult = 1.55 + Math.random() * 0.28;                  // Mega beam
-    return Math.max(10, Math.round(baseWidth * mult));
+    else if (roll < 0.88) mult = 1.22 + Math.random() * 0.24; // Heavy beam
+    else mult = 1.45 + Math.random() * 0.22;                  // Mega beam
+    return Math.max(12, Math.round(baseWidth * mult));
   }
 
-  // 3. Aimed Laser Attack (Exponentially faster fire rate, varied widths, +4 extra beams)
+  // 3. Aimed Laser Attack (Constant medium-big width, balanced per difficulty)
   startLaserAttack(player) {
     this.laserVolleyCount = (this.laserVolleyCount || 0) + 1;
     const expSpeed = this.getExponentialLaserSpeed();
     const diff = this.difficulty;
-    let beamCount = 5;
-    let width = 30;
-    let telegraphTime = 1.25;
-    let trackingSpeed = 8.5;
-    let trackingCutoff = 0.50;
+    let beamCount = 3;
+    let width = 32;
+    let telegraphTime = 1.05;
+    let minTelegraph = 0.42;
+    let trackingSpeed = 7.5;
+    let trackingCutoff = 0.48;
     let leadTime = 0;
 
     if (diff === 'easy') {
-      beamCount = 5;
-      width = 24;
-      telegraphTime = 1.35;
-      trackingSpeed = 6;
-      trackingCutoff = 0.45;
+      beamCount = 2;
+      width = 28;
+      telegraphTime = 1.20;
+      minTelegraph = 0.60;
+      trackingSpeed = 5.0;
+      trackingCutoff = 0.42;
       leadTime = 0;
     } else if (diff === 'normal') {
-      beamCount = 5;
-      width = 30;
-      telegraphTime = 1.12;
-      trackingSpeed = 9;
+      beamCount = 3;
+      width = 32;
+      telegraphTime = 1.02;
+      minTelegraph = 0.42;
+      trackingSpeed = 7.5;
+      trackingCutoff = 0.48;
+      leadTime = 0.03;
+    } else if (diff === 'hard') {
+      beamCount = 4;
+      width = 34;
+      telegraphTime = 0.90;
+      minTelegraph = 0.34;
+      trackingSpeed = 9.0;
       trackingCutoff = 0.50;
       leadTime = 0.04;
-    } else if (diff === 'hard') {
-      beamCount = 6;
-      width = 35;
-      telegraphTime = 1.02;
-      trackingSpeed = 10.5;
-      trackingCutoff = 0.52;
-      leadTime = 0.05;
     } else if (diff === 'nightmare') {
-      beamCount = 6;
-      width = 40;
-      telegraphTime = 0.92;
-      trackingSpeed = 11.5;
-      trackingCutoff = 0.55;
-      leadTime = 0.06;
+      beamCount = 5;
+      width = 36;
+      telegraphTime = 0.80;
+      minTelegraph = 0.26;
+      trackingSpeed = 10.5;
+      trackingCutoff = 0.54;
+      leadTime = 0.05;
     } else if (diff === 'void') {
-      beamCount = 7;
-      width = 46;
-      telegraphTime = 0.82;
-      trackingSpeed = 13.5;
-      trackingCutoff = 0.58;
-      leadTime = 0.08;
+      beamCount = 6;
+      width = 38;
+      telegraphTime = 0.72;
+      minTelegraph = 0.22;
+      trackingSpeed = 12.0;
+      trackingCutoff = 0.56;
+      leadTime = 0.07;
     }
 
-    telegraphTime = Math.max(this.isVoid ? 0.16 : 0.21, telegraphTime / expSpeed);
-    const fireTime = Math.max(0.24, (this.isVoid ? 0.62 : 0.56) / Math.pow(expSpeed, 0.42));
+    telegraphTime = Math.max(minTelegraph, telegraphTime / expSpeed);
+    const fireTime = Math.max(0.28, (this.isVoid ? 0.58 : 0.52) / Math.pow(expSpeed, 0.28));
 
     const initialLeadX = player.x + (player.vx || 0) * leadTime;
     const initialLeadY = player.y + (player.vy || 0) * leadTime;
     const angle = Math.atan2(initialLeadY - this.y, initialLeadX - this.x);
 
-    const totalSpread = Math.min(1.65, 0.26 * (beamCount - 1));
+    const totalSpread = beamCount > 1 ? Math.min(1.50, 0.28 * (beamCount - 1)) : 0;
     const offsets = [];
     for (let i = 0; i < beamCount; i++) {
-      offsets.push(-totalSpread / 2 + (i / Math.max(1, beamCount - 1)) * totalSpread);
+      offsets.push(beamCount === 1 ? 0 : -totalSpread / 2 + (i / (beamCount - 1)) * totalSpread);
     }
 
+    // Constant medium-big beam width for boss-generated lasers (no random width variation!)
     this.laser = {
       x: this.x,
       y: this.y,
@@ -13178,7 +14288,7 @@ class FireElemental {
         offset: off,
         angle: angle + off,
         length: 1500,
-        width: this.getVariedLaserWidth(width)
+        width: width
       })),
       length: 1500,
       width: width,
@@ -13193,7 +14303,7 @@ class FireElemental {
     };
 
     if (window.sounds && window.sounds.playClick) window.sounds.playClick();
-    this.attackTimer = telegraphTime + this.laser.fireTime + Math.max(0.12, (this.isVoid ? 0.36 : 0.58) / expSpeed);
+    this.attackTimer = telegraphTime + this.laser.fireTime + Math.max(0.32, (diff === 'easy' ? 0.95 : 0.65) / Math.pow(expSpeed, 0.45));
   }
 
   // 4. Eruption Zones & Magma Globs (Enlarged craters & globs)
@@ -13233,16 +14343,17 @@ class FireElemental {
     if (window.sounds) window.sounds.playHurt();
 
     const globCount = this.isVoid ? 8 : 6;
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
     for (let i = 0; i < globCount; i++) {
       const angle = (Math.PI * 2 * i) / globCount + (Math.random() - 0.5) * 0.4;
-      const speed = Math.random() * 80 + (this.isVoid ? 190 : 160);
+      const speed = Math.random() * 80 + (this.isVoid ? 240 : 210);
       this.magmaGlobs.push({
         x: zone.x,
         y: zone.y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         radius: 12,
-        life: 1.4,
+        life: 16.0,
         isVoid: this.isVoid
       });
     }
@@ -13477,7 +14588,7 @@ class FireElemental {
     const spd = this.isVoid ? 260 : 230;
     const baseA = Math.random() * Math.PI;
 
-    if (window.sounds && window.sounds.playDash) window.sounds.playDash();
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
 
     for (let i = 0; i < count; i++) {
       const a = baseA + (Math.PI * 2 * i) / count;
@@ -13487,7 +14598,7 @@ class FireElemental {
         vx: Math.cos(a) * spd,
         vy: Math.sin(a) * spd,
         radius: this.isVoid ? 20 : 18,
-        life: 5.0,
+        life: 16.0,
         isVoid: this.isVoid
       });
     }
@@ -13526,50 +14637,53 @@ class FireElemental {
     this.attackTimer = this.attackCooldown + 0.4;
   }
 
-  // 9. Rotating Lasers (+4 extra beams, varied beam widths, exponentially faster ignition & rotation)
+  // 9. Rotating Lasers (Constant medium-big width, balanced per difficulty)
   startRotatingLasers(player) {
     this.laserVolleyCount = (this.laserVolleyCount || 0) + 1;
     const expSpeed = this.getExponentialLaserSpeed();
     const diff = this.difficulty;
-    let beamCount = 6;
-    let width = 24;
-    let telegraphTime = 1.22;
-    let rotSpeed = 0.85;
+    let beamCount = 3;
+    let width = 30;
+    let telegraphTime = 1.15;
+    let minTelegraph = 0.44;
+    let rotSpeed = 0.72;
 
     if (diff === 'easy') {
-      beamCount = 5;
-      width = 20;
-      telegraphTime = 1.35;
-      rotSpeed = 0.72;
+      beamCount = Math.random() < 0.5 ? 1 : 2;
+      width = 26;
+      telegraphTime = 1.30;
+      minTelegraph = 0.65;
+      rotSpeed = 0.56;
     } else if (diff === 'normal') {
-      beamCount = 6;
-      width = 24;
-      telegraphTime = 1.22;
-      rotSpeed = 0.88;
-    } else if (diff === 'hard') {
-      beamCount = 6;
-      width = 28;
+      beamCount = 3;
+      width = 30;
       telegraphTime = 1.12;
-      rotSpeed = 1.02;
-    } else if (diff === 'nightmare') {
-      beamCount = 6;
+      minTelegraph = 0.45;
+      rotSpeed = 0.72;
+    } else if (diff === 'hard') {
+      beamCount = 4;
       width = 32;
-      telegraphTime = 1.02;
-      rotSpeed = 1.15;
+      telegraphTime = 1.00;
+      minTelegraph = 0.36;
+      rotSpeed = 0.85;
+    } else if (diff === 'nightmare') {
+      beamCount = 5;
+      width = 34;
+      telegraphTime = 0.90;
+      minTelegraph = 0.28;
+      rotSpeed = 0.98;
     } else if (diff === 'void') {
-      beamCount = 7;
+      beamCount = 5;
       width = 36;
-      telegraphTime = 0.92;
-      rotSpeed = 1.35;
+      telegraphTime = 0.80;
+      minTelegraph = 0.24;
+      rotSpeed = 1.12;
     }
 
-    telegraphTime = Math.max(this.isVoid ? 0.18 : 0.24, telegraphTime / expSpeed);
-    const scaledRot = rotSpeed * Math.min(1.85, Math.pow(expSpeed, 0.35));
-    const beamWidths = [];
-    for (let b = 0; b < beamCount; b++) {
-      beamWidths.push(this.getVariedLaserWidth(width));
-    }
+    telegraphTime = Math.max(minTelegraph, telegraphTime / expSpeed);
+    const scaledRot = rotSpeed * Math.min(1.55, Math.pow(expSpeed, 0.25));
 
+    // Constant medium-big beam width for boss-generated rotating lasers
     const baseAngle = Math.atan2(player.y - this.y, player.x - this.x);
     const dir = Math.random() < 0.5 ? 1 : -1;
     this.rotatingLasers = {
@@ -13578,15 +14692,125 @@ class FireElemental {
       timer: 0,
       telegraphTime: telegraphTime,
       state: 'telegraph',
-      maxTimer: Math.max(1.8, 3.0 / Math.pow(expSpeed, 0.28)),
+      maxTimer: Math.max(2.0, 3.0 / Math.pow(expSpeed, 0.20)),
       beamCount: beamCount,
-      beamWidths: beamWidths,
+      beamWidths: null,
       length: 1500,
       width: width,
       isVoid: this.isVoid
     };
     if (window.sounds) window.sounds.playClick();
-    this.attackTimer = telegraphTime + this.rotatingLasers.maxTimer + Math.max(0.14, (this.isVoid ? 0.35 : 0.55) / expSpeed);
+    this.attackTimer = telegraphTime + this.rotatingLasers.maxTimer + Math.max(0.32, (diff === 'easy' ? 0.90 : 0.60) / Math.pow(expSpeed, 0.40));
+  }
+
+  // NEW PROJECTILE TYPE A: Sine-Wave Flame Serpents
+  startWaveBolts(player) {
+    const baseA = Math.atan2(player.y - this.y, player.x - this.x);
+    const count = this.difficulty === 'easy' ? 3 : (this.difficulty === 'normal' ? 4 : (this.difficulty === 'hard' ? 5 : 6));
+    const spread = 0.24 * (count - 1);
+    const spd = this.isVoid ? 310 : (this.difficulty === 'easy' ? 235 : 275);
+
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+    for (let i = 0; i < count; i++) {
+      const a = baseA - spread / 2 + (i / Math.max(1, count - 1)) * spread;
+      this.waveBolts.push({
+        x: this.x + Math.cos(a) * (this.radius + 10),
+        y: this.y + Math.sin(a) * (this.radius + 10),
+        baseX: this.x + Math.cos(a) * (this.radius + 10),
+        baseY: this.y + Math.sin(a) * (this.radius + 10),
+        angle: a,
+        speed: spd,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        age: 0,
+        waveFreq: 7.5,
+        waveAmp: 34,
+        waveSign: (i % 2 === 0 ? 1 : -1),
+        radius: 10,
+        life: 16.0,
+        trail: [],
+        isVoid: this.isVoid
+      });
+    }
+    this.attackTimer = this.attackCooldown;
+  }
+
+  // NEW PROJECTILE TYPE B: Curving Bladed Ember Disks (Chakrams)
+  startEmberDisks(player) {
+    const baseA = Math.atan2(player.y - this.y, player.x - this.x);
+    const count = this.difficulty === 'easy' ? 3 : (this.difficulty === 'normal' ? 4 : (this.difficulty === 'hard' ? 5 : 6));
+    const spd = this.isVoid ? 330 : (this.difficulty === 'easy' ? 245 : 290);
+
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+    for (let i = 0; i < count; i++) {
+      const side = (i % 2 === 0 ? 1 : -1);
+      const offset = (i - (count - 1) / 2) * 0.34;
+      const a = baseA + offset;
+      this.emberDisks.push({
+        x: this.x + Math.cos(a) * (this.radius + 12),
+        y: this.y + Math.sin(a) * (this.radius + 12),
+        angle: a,
+        speed: spd,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        turnRate: side * 0.62,
+        rot: Math.random() * Math.PI * 2,
+        radius: 13,
+        life: 16.0,
+        isVoid: this.isVoid
+      });
+    }
+    this.attackTimer = this.attackCooldown;
+  }
+
+  // NEW PROJECTILE TYPE C: Splitting Cluster Nova Bombs
+  startClusterBombs(player) {
+    const baseA = Math.atan2(player.y - this.y, player.x - this.x);
+    const count = this.difficulty === 'easy' ? 2 : (this.difficulty === 'normal' ? 3 : 4);
+    const spd = this.isVoid ? 265 : 225;
+
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+    for (let i = 0; i < count; i++) {
+      const a = baseA + (i - (count - 1) / 2) * 0.46;
+      this.clusterBombs.push({
+        x: this.x + Math.cos(a) * (this.radius + 14),
+        y: this.y + Math.sin(a) * (this.radius + 14),
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        fuse: 0.95 + i * 0.14,
+        maxFuse: 0.95 + i * 0.14,
+        radius: 17,
+        rot: 0,
+        life: 16.0,
+        isVoid: this.isVoid
+      });
+    }
+    this.attackTimer = this.attackCooldown + 0.3;
+  }
+
+  // NEW PROJECTILE TYPE D: Lock-On Seeker Sparks
+  startHomingSparks(player) {
+    const baseA = Math.atan2(player.y - this.y, player.x - this.x);
+    const count = this.difficulty === 'easy' ? 3 : (this.difficulty === 'normal' ? 4 : (this.difficulty === 'hard' ? 5 : 6));
+    const spd = this.isVoid ? 355 : (this.difficulty === 'easy' ? 260 : 305);
+
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+    for (let i = 0; i < count; i++) {
+      const a = baseA + (i - (count - 1) / 2) * 0.52;
+      this.homingSparks.push({
+        x: this.x + Math.cos(a) * (this.radius + 10),
+        y: this.y + Math.sin(a) * (this.radius + 10),
+        angle: a,
+        speed: spd,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        homingTimer: 0.65,
+        radius: 9,
+        life: 16.0,
+        isVoid: this.isVoid
+      });
+    }
+    this.attackTimer = this.attackCooldown;
   }
 
   // 10. VOID EXCLUSIVE: Widespread Conical Flamethrower
@@ -13626,6 +14850,8 @@ class FireElemental {
       radius: 22,
       upgradeCount: 0,
       upgradeCooldown: 0,
+      delevelTimer: 0,
+      attackChoiceTimer: 0,
       splitTimer: 0,
       ringTimer: 0,
       pulseTimer: Math.random() * Math.PI * 2,
@@ -13658,6 +14884,7 @@ class FireElemental {
     // Immediate ring burst of projectiles upon leveling up!
     const ringCount = 3 + Math.floor(s.upgradeCount / 5);
     const ringSpeed = this.isVoid ? 270 : 230;
+    if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
     for (let r = 0; r < ringCount; r++) {
       const a = (Math.PI * 2 * r) / ringCount + Math.random() * 0.3;
       this.fireballs.push({
@@ -13666,7 +14893,7 @@ class FireElemental {
         vx: Math.cos(a) * ringSpeed,
         vy: Math.sin(a) * ringSpeed,
         radius: 14,
-        life: 3.5,
+        life: 16.0,
         isVoid: this.isVoid,
         fromSummon: true
       });
@@ -13712,93 +14939,14 @@ class FireElemental {
   triggerInterimAttack(player) {
     if (!this.active || !player) return;
 
-    const attacks = ['snapLaser', 'crossLaserGrid', 'precisionSnipe', 'puddle'];
+    const attacks = ['quickSpread', 'quickRing', 'puddle'];
     const pick = attacks[Math.floor(Math.random() * attacks.length)];
 
-    if (pick === 'snapLaser') {
-      const hs = this.arena.halfSize - 30;
-      const diff = this.difficulty;
-      let count = (diff === 'nightmare' || diff === 'void') ? 2 : 1;
-      let width = 28;
-      let telegraphTime = diff === 'easy' ? 1.40 : (diff === 'normal' ? 1.20 : 1.05);
-
-      const angles = [0, Math.PI / 2, Math.PI / 4, -Math.PI / 4, Math.PI / 6];
-      const startIdx = Math.floor(Math.random() * angles.length);
-      for (let i = 0; i < count; i++) {
-        const angle = angles[(startIdx + i) % angles.length];
-        const pts = this.getArenaIntersections(
-          player.x + (Math.random() - 0.5) * 60,
-          player.y + (Math.random() - 0.5) * 60,
-          angle,
-          hs
-        );
-        if (pts) {
-          this.arenaLasers.push({
-            x1: pts[0].x,
-            y1: pts[0].y,
-            x2: pts[1].x,
-            y2: pts[1].y,
-            angle: angle,
-            width: width,
-            telegraphTime: telegraphTime,
-            fireTime: 0.52,
-            timer: 0,
-            state: 'telegraph',
-            isVoid: this.isVoid
-          });
-        }
-      }
-      if (window.sounds && window.sounds.playClick) window.sounds.playClick();
-    } else if (pick === 'crossLaserGrid') {
-      // Dual perpendicular crosshairs intersecting near the player
-      const hs = this.arena.halfSize - 30;
-      const targetX = player.x + (Math.random() - 0.5) * 40;
-      const targetY = player.y + (Math.random() - 0.5) * 40;
-      const isDiagonal = Math.random() < 0.5;
-      const angle1 = isDiagonal ? Math.PI / 4 : 0;
-      const angle2 = isDiagonal ? -Math.PI / 4 : Math.PI / 2;
-
-      for (const a of [angle1, angle2]) {
-        const pts = this.getArenaIntersections(targetX, targetY, a, hs);
-        if (pts) {
-          this.arenaLasers.push({
-            x1: pts[0].x,
-            y1: pts[0].y,
-            x2: pts[1].x,
-            y2: pts[1].y,
-            angle: a,
-            width: 26,
-            telegraphTime: 1.15,
-            fireTime: 0.50,
-            timer: 0,
-            state: 'telegraph',
-            isVoid: this.isVoid
-          });
-        }
-      }
-      if (window.sounds && window.sounds.playClick) window.sounds.playClick();
-    } else if (pick === 'precisionSnipe') {
-      // Quick tracking laser beam directly from the boss
-      const angleToPlayer = Math.atan2(player.y - this.y, player.x - this.x);
-      const hs = this.arena.halfSize;
-      const pts = this.getArenaIntersections(this.x, this.y, angleToPlayer, hs);
-      if (pts) {
-        this.arenaLasers.push({
-          x1: this.x,
-          y1: this.y,
-          x2: pts[1] ? pts[1].x : this.x + Math.cos(angleToPlayer) * 1000,
-          y2: pts[1] ? pts[1].y : this.y + Math.sin(angleToPlayer) * 1000,
-          angle: angleToPlayer,
-          width: 30,
-          telegraphTime: 1.10,
-          fireTime: 0.55,
-          timer: 0,
-          state: 'telegraph',
-          isVoid: this.isVoid
-        });
-      }
-      if (window.sounds && window.sounds.playClick) window.sounds.playClick();
-    } else if (pick === 'puddle') {
+    if (pick === 'quickSpread') {
+      this.startSpreadAttack(player);
+    } else if (pick === 'quickRing') {
+      this.startRingWave(player);
+    } else {
       this.eruptionZones.push({
         x: player.x + (Math.random() - 0.5) * 50,
         y: player.y + (Math.random() - 0.5) * 50,
@@ -14064,7 +15212,7 @@ class FireElemental {
           vx: Math.cos(angle) * spd,
           vy: Math.sin(angle) * spd,
           radius: 12,
-          life: 3.2,
+          life: 16.0,
           isVoid: this.isVoid
         });
 
@@ -14094,11 +15242,13 @@ class FireElemental {
         }
       }
       if (bulletHit) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(b.x, b.y, b.radius, this.isVoid ? '#a855f7' : '#f97316', '#fef08a');
         this.minigunBullets.splice(i, 1);
         continue;
       }
 
       if (b.life <= 0 || Math.abs(b.x) > hs || Math.abs(b.y) > hs) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(b.x, b.y, b.radius, this.isVoid ? '#9333ea' : '#ea580c', '#fde68a');
         this.minigunBullets.splice(i, 1);
       }
     }
@@ -14216,10 +15366,12 @@ class FireElemental {
         }
       }
       if (fbHit) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(fb.x, fb.y, fb.radius, this.isVoid ? '#a855f7' : '#ef4444', '#fef08a');
         this.fireballs.splice(i, 1);
         continue;
       }
       if (fb.life <= 0 || Math.abs(fb.x) > hs || Math.abs(fb.y) > hs) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(fb.x, fb.y, fb.radius, this.isVoid ? '#9333ea' : '#f97316', '#fde68a');
         this.fireballs.splice(i, 1);
       }
     }
@@ -14251,10 +15403,12 @@ class FireElemental {
         }
       }
       if (bfbHit) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(bfb.x, bfb.y, bfb.radius, this.isVoid ? '#c084fc' : '#ea580c', '#fef08a');
         this.bouncingFireballs.splice(i, 1);
         continue;
       }
       if (bfb.life <= 0 || bfb.bouncesLeft <= 0) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(bfb.x, bfb.y, bfb.radius, this.isVoid ? '#9333ea' : '#dc2626', '#fde68a');
         this.bouncingFireballs.splice(i, 1);
       }
     }
@@ -14276,14 +15430,12 @@ class FireElemental {
       }
     }
 
-    // 12. Update Magma Globs
+    // 12. Update Magma Globs (Keep moving until reaching arena edge)
     for (let i = this.magmaGlobs.length - 1; i >= 0; i--) {
       const glob = this.magmaGlobs[i];
       glob.x += glob.vx * dt;
       glob.y += glob.vy * dt;
       glob.life -= dt;
-      glob.vx *= Math.max(0, 1 - 0.5 * dt);
-      glob.vy *= Math.max(0, 1 - 0.5 * dt);
 
       let globHit = false;
       for (const target of allTargets) {
@@ -14294,10 +15446,12 @@ class FireElemental {
         }
       }
       if (globHit) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(glob.x, glob.y, glob.radius, this.isVoid ? '#a855f7' : '#f97316', '#fef08a');
         this.magmaGlobs.splice(i, 1);
         continue;
       }
-      if (glob.life <= 0) {
+      if (glob.life <= 0 || Math.abs(glob.x) >= hs || Math.abs(glob.y) >= hs) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(glob.x, glob.y, glob.radius, this.isVoid ? '#7e22ce' : '#ea580c', '#fed7aa');
         this.magmaGlobs.splice(i, 1);
       }
     }
@@ -14590,27 +15744,108 @@ class FireElemental {
         }
       }
 
-      // Shoot out 3 projectiles by default, and +1 projectile every 5 levels (Active on all difficulties!)
-      s.ringTimer = (s.ringTimer || 0) + dt;
-      const curRingInterval = Math.max(0.65, 1.8 * Math.pow(0.92, s.upgradeCount));
-      if (s.ringTimer >= curRingInterval) {
-        s.ringTimer = 0;
-        const ringCount = 3 + Math.floor(s.upgradeCount / 5);
-        const ringSpeed = this.isVoid ? 260 : 220;
-        for (let r = 0; r < ringCount; r++) {
-          const a = (Math.PI * 2 * r) / ringCount + s.pulseTimer;
-          this.fireballs.push({
-            x: s.x + Math.cos(a) * (s.radius + 10),
-            y: s.y + Math.sin(a) * (s.radius + 10),
-            vx: Math.cos(a) * ringSpeed,
-            vy: Math.sin(a) * ringSpeed,
-            radius: 14,
-            life: 3.5,
-            isVoid: this.isVoid,
-            fromSummon: true
-          });
+      // De-level every 2 seconds (prevents runaway snowballing)
+      s.delevelTimer = (s.delevelTimer || 0) + dt;
+      if (s.delevelTimer >= 2.0) {
+        s.delevelTimer -= 2.0;
+        if (s.upgradeCount > 0) {
+          s.upgradeCount = Math.max(0, s.upgradeCount - 1);
+          s.radius = Math.min(44, 22 + s.upgradeCount * 1.5);
+          if (window.bulletVFX) {
+            window.bulletVFX.spawnPop(s.x, s.y, s.radius * 0.7, s.isVoid ? '#9333ea' : '#fb923c', '#ffffff');
+          }
         }
-        if (window.sounds && window.sounds.playBlade) window.sounds.playBlade();
+      }
+
+      // Every 4 seconds, the bouncing fireball orb chooses a distinct attack!
+      s.attackChoiceTimer = (s.attackChoiceTimer || 0) + dt;
+      if (s.attackChoiceTimer >= 4.0) {
+        s.attackChoiceTimer -= 4.0;
+        const orbAttacks = ['laser', 'balls', 'wave', 'disk'];
+        const chosenAtk = orbAttacks[Math.floor(Math.random() * orbAttacks.length)];
+        const aimToP = Math.atan2(player.y - s.y, player.x - s.x);
+
+        if (chosenAtk === 'laser') {
+          const beamCnt = s.upgradeCount >= 5 ? 2 : 1;
+          for (let lb = 0; lb < beamCnt; lb++) {
+            const off = beamCnt === 1 ? 0 : (lb === 0 ? -0.16 : 0.16);
+            this.orbLasers.push({
+              x: s.x,
+              y: s.y,
+              angle: aimToP + off,
+              length: 1400,
+              width: 24,
+              telegraphTime: this.difficulty === 'easy' ? 0.85 : 0.62,
+              fireTime: 0.42,
+              timer: 0,
+              state: 'telegraph',
+              isVoid: s.isVoid
+            });
+          }
+          if (window.sounds && window.sounds.playClick) window.sounds.playClick();
+        } else if (chosenAtk === 'balls') {
+          const ringCount = 4 + Math.floor(s.upgradeCount / 4);
+          const ringSpeed = this.isVoid ? 270 : 230;
+          for (let r = 0; r < ringCount; r++) {
+            const a = (Math.PI * 2 * r) / ringCount + s.pulseTimer;
+            this.fireballs.push({
+              x: s.x + Math.cos(a) * (s.radius + 10),
+              y: s.y + Math.sin(a) * (s.radius + 10),
+              vx: Math.cos(a) * ringSpeed,
+              vy: Math.sin(a) * ringSpeed,
+              radius: 14,
+              life: 16.0,
+              isVoid: this.isVoid,
+              fromSummon: true
+            });
+          }
+          if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+        } else if (chosenAtk === 'wave') {
+          const wCnt = 3;
+          const spd = this.isVoid ? 290 : 250;
+          for (let wi = 0; wi < wCnt; wi++) {
+            const a = aimToP + (wi - 1) * 0.28;
+            this.waveBolts.push({
+              x: s.x + Math.cos(a) * (s.radius + 8),
+              y: s.y + Math.sin(a) * (s.radius + 8),
+              baseX: s.x + Math.cos(a) * (s.radius + 8),
+              baseY: s.y + Math.sin(a) * (s.radius + 8),
+              angle: a,
+              speed: spd,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              age: 0,
+              waveFreq: 8.0,
+              waveAmp: 28,
+              waveSign: wi % 2 === 0 ? 1 : -1,
+              radius: 9,
+              life: 16.0,
+              trail: [],
+              isVoid: this.isVoid
+            });
+          }
+          if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+        } else if (chosenAtk === 'disk') {
+          const dCnt = 3;
+          const spd = this.isVoid ? 300 : 255;
+          for (let di = 0; di < dCnt; di++) {
+            const a = aimToP + (di - 1) * 0.42;
+            this.emberDisks.push({
+              x: s.x + Math.cos(a) * (s.radius + 8),
+              y: s.y + Math.sin(a) * (s.radius + 8),
+              angle: a,
+              speed: spd,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              turnRate: (di % 2 === 0 ? 1 : -1) * 0.58,
+              rot: 0,
+              radius: 12,
+              life: 16.0,
+              isVoid: this.isVoid
+            });
+          }
+          if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+        }
       }
 
       // Expiry after life depleted
@@ -14622,6 +15857,154 @@ class FireElemental {
 
     if (newSummons.length > 0) {
       this.fireballSummons.push(...newSummons);
+    }
+
+    // 13B. Update New Projectile Types (Wave Bolts, Ember Disks, Cluster Bombs, Homing Sparks, Orb Lasers)
+    for (let i = this.waveBolts.length - 1; i >= 0; i--) {
+      const wb = this.waveBolts[i];
+      wb.age += dt;
+      wb.life -= dt;
+      wb.baseX += Math.cos(wb.angle) * wb.speed * dt;
+      wb.baseY += Math.sin(wb.angle) * wb.speed * dt;
+      const perpX = -Math.sin(wb.angle);
+      const perpY = Math.cos(wb.angle);
+      const off = Math.sin(wb.age * wb.waveFreq) * wb.waveAmp * wb.waveSign;
+      const prevX = wb.x, prevY = wb.y;
+      wb.x = wb.baseX + perpX * off;
+      wb.y = wb.baseY + perpY * off;
+      wb.vx = (wb.x - prevX) / Math.max(0.001, dt);
+      wb.vy = (wb.y - prevY) / Math.max(0.001, dt);
+      wb.trail.push({ x: wb.x, y: wb.y });
+      if (wb.trail.length > 7) wb.trail.shift();
+
+      let hit = false;
+      for (const target of allTargets) {
+        if (Math.hypot(target.x - wb.x, target.y - wb.y) < target.radius + wb.radius * 0.9) {
+          target.takeDamage(1);
+          hit = true;
+          break;
+        }
+      }
+      if (hit || wb.life <= 0 || Math.abs(wb.x) >= hs || Math.abs(wb.y) >= hs) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(wb.x, wb.y, wb.radius, wb.isVoid ? '#c084fc' : '#f97316', '#fef08a');
+        this.waveBolts.splice(i, 1);
+      }
+    }
+
+    for (let i = this.emberDisks.length - 1; i >= 0; i--) {
+      const ed = this.emberDisks[i];
+      ed.angle += ed.turnRate * dt;
+      ed.vx = Math.cos(ed.angle) * ed.speed;
+      ed.vy = Math.sin(ed.angle) * ed.speed;
+      ed.x += ed.vx * dt;
+      ed.y += ed.vy * dt;
+      ed.rot += dt * 13;
+      ed.life -= dt;
+
+      let hit = false;
+      for (const target of allTargets) {
+        if (Math.hypot(target.x - ed.x, target.y - ed.y) < target.radius + ed.radius * 0.85) {
+          target.takeDamage(1);
+          hit = true;
+          break;
+        }
+      }
+      if (hit || ed.life <= 0 || Math.abs(ed.x) >= hs || Math.abs(ed.y) >= hs) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(ed.x, ed.y, ed.radius, ed.isVoid ? '#a855f7' : '#ef4444', '#fde047');
+        this.emberDisks.splice(i, 1);
+      }
+    }
+
+    for (let i = this.clusterBombs.length - 1; i >= 0; i--) {
+      const cb = this.clusterBombs[i];
+      cb.x += cb.vx * dt;
+      cb.y += cb.vy * dt;
+      cb.rot += dt * 4.5;
+      cb.fuse -= dt;
+      cb.life -= dt;
+
+      let hit = false;
+      for (const target of allTargets) {
+        if (Math.hypot(target.x - cb.x, target.y - cb.y) < target.radius + cb.radius * 0.85) {
+          target.takeDamage(1);
+          hit = true;
+          break;
+        }
+      }
+      const atWall = Math.abs(cb.x) >= hs || Math.abs(cb.y) >= hs;
+      if (hit || cb.fuse <= 0 || atWall || cb.life <= 0) {
+        if (!hit) {
+          // Split into 6 sleek radial plasma shards that fly to the arena edge!
+          const shardCount = 6;
+          const shardSpd = this.isVoid ? 360 : 300;
+          for (let si = 0; si < shardCount; si++) {
+            const sa = cb.rot + (Math.PI * 2 * si) / shardCount;
+            this.minigunBullets.push({
+              x: Math.max(-hs + 8, Math.min(hs - 8, cb.x)),
+              y: Math.max(-hs + 8, Math.min(hs - 8, cb.y)),
+              vx: Math.cos(sa) * shardSpd,
+              vy: Math.sin(sa) * shardSpd,
+              radius: 9,
+              life: 16.0,
+              isVoid: cb.isVoid
+            });
+          }
+          if (window.sounds && window.sounds.playShoot) window.sounds.playShoot();
+        }
+        if (window.bulletVFX) window.bulletVFX.spawnPop(cb.x, cb.y, cb.radius * 1.2, cb.isVoid ? '#c084fc' : '#f97316', '#ffffff');
+        this.clusterBombs.splice(i, 1);
+      }
+    }
+
+    for (let i = this.homingSparks.length - 1; i >= 0; i--) {
+      const hsp = this.homingSparks[i];
+      if (hsp.homingTimer > 0 && player) {
+        hsp.homingTimer -= dt;
+        const desired = Math.atan2(player.y - hsp.y, player.x - hsp.x);
+        let diff = desired - hsp.angle;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        hsp.angle += Math.max(-2.6 * dt, Math.min(2.6 * dt, diff));
+        hsp.vx = Math.cos(hsp.angle) * hsp.speed;
+        hsp.vy = Math.sin(hsp.angle) * hsp.speed;
+      }
+      hsp.x += hsp.vx * dt;
+      hsp.y += hsp.vy * dt;
+      hsp.life -= dt;
+
+      let hit = false;
+      for (const target of allTargets) {
+        if (Math.hypot(target.x - hsp.x, target.y - hsp.y) < target.radius + hsp.radius * 0.85) {
+          target.takeDamage(1);
+          hit = true;
+          break;
+        }
+      }
+      if (hit || hsp.life <= 0 || Math.abs(hsp.x) >= hs || Math.abs(hsp.y) >= hs) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(hsp.x, hsp.y, hsp.radius, hsp.isVoid ? '#e879f9' : '#fbbf24', '#ffffff');
+        this.homingSparks.splice(i, 1);
+      }
+    }
+
+    for (let i = this.orbLasers.length - 1; i >= 0; i--) {
+      const ol = this.orbLasers[i];
+      ol.timer += dt;
+      if (ol.state === 'telegraph') {
+        if (ol.timer >= ol.telegraphTime) {
+          ol.state = 'firing';
+          ol.timer = 0;
+          if (window.sounds && window.sounds.playBeam) window.sounds.playBeam();
+        }
+      } else {
+        for (const target of allTargets) {
+          if (this.checkLaserCollision(ol, target)) {
+            target.takeDamage(1);
+          }
+        }
+        if (ol.timer >= ol.fireTime) {
+          this.orbLasers.splice(i, 1);
+        }
+      }
     }
 
     // 14. Update Particles
@@ -14837,22 +16220,43 @@ class FireElemental {
       }
     }
 
-    // 4. Draw Minigun Bullets
+    // 4. Draw Minigun Bullets (Sleek Velocity-Aligned Molten Plasma Bolts)
+    const nowSec = (this.hoverTime || 0) * 3.5;
     for (const b of this.minigunBullets) {
-      ctx.fillStyle = this.isVoid ? '#2e1065' : '#ea580c';
+      const ang = Math.atan2(b.vy || 0, b.vx || 1);
+      const r = b.radius || 7;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(ang);
+
+      // Tapered plasma tail streak
+      ctx.fillStyle = this.isVoid ? 'rgba(147, 51, 234, 0.45)' : 'rgba(249, 115, 22, 0.45)';
       ctx.beginPath();
-      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.moveTo(r * 0.4, -r * 0.72);
+      ctx.lineTo(-r * 2.6, 0);
+      ctx.lineTo(r * 0.4, r * 0.72);
+      ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = this.isVoid ? '#9333ea' : '#f59e0b';
+      // Aerodynamic diamond-bolt body
+      ctx.fillStyle = this.isVoid ? '#581c87' : '#ea580c';
+      ctx.strokeStyle = this.isVoid ? '#e879f9' : '#fde047';
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(b.x, b.y, b.radius * 0.65, 0, Math.PI * 2);
+      ctx.moveTo(r * 1.35, 0);
+      ctx.lineTo(-r * 0.2, -r * 0.85);
+      ctx.lineTo(-r * 1.15, 0);
+      ctx.lineTo(-r * 0.2, r * 0.85);
+      ctx.closePath();
       ctx.fill();
+      ctx.stroke();
 
-      ctx.fillStyle = this.isVoid ? '#f0abfc' : '#fef08a';
+      // Bright nose core
+      ctx.fillStyle = this.isVoid ? '#f5d0fe' : '#fef9c3';
       ctx.beginPath();
-      ctx.arc(b.x, b.y, b.radius * 0.35, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.25, 0, r * 0.55, r * 0.28, 0, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
     }
 
     // 5. Draw Little Fire Dudes (Fire Minions)
@@ -15116,48 +16520,97 @@ class FireElemental {
       ctx.restore();
     }
 
-    // 9. Draw Spread & Ring Wave Fireballs (18-20px)
+    // 9. Draw Spread & Ring Wave Fireballs (Blazing Oriented Comet Models)
     for (const fb of this.fireballs) {
-      ctx.fillStyle = this.isVoid ? '#1e1b4b' : '#ef4444';
+      const ang = Math.atan2(fb.vy || 0, fb.vx || 1);
+      const r = fb.radius || 18;
+      const flicker = 1 + Math.sin(nowSec * 3.2 + fb.x * 0.05) * 0.14;
+      ctx.save();
+      ctx.translate(fb.x, fb.y);
+      ctx.rotate(ang);
+
+      // Flickering tapered flame comet tail
+      ctx.fillStyle = this.isVoid ? 'rgba(126, 34, 206, 0.42)' : 'rgba(239, 68, 68, 0.42)';
       ctx.beginPath();
-      ctx.arc(fb.x, fb.y, fb.radius, 0, Math.PI * 2);
+      ctx.moveTo(r * 0.3, -r * 0.85);
+      ctx.quadraticCurveTo(-r * 1.1, -r * 0.6, -r * (2.35 * flicker), 0);
+      ctx.quadraticCurveTo(-r * 1.1, r * 0.6, r * 0.3, r * 0.85);
+      ctx.closePath();
       ctx.fill();
 
+      // Inner blazing plume
+      ctx.fillStyle = this.isVoid ? 'rgba(216, 180, 254, 0.55)' : 'rgba(251, 146, 60, 0.62)';
+      ctx.beginPath();
+      ctx.moveTo(r * 0.2, -r * 0.52);
+      ctx.lineTo(-r * (1.55 * flicker), 0);
+      ctx.lineTo(r * 0.2, r * 0.52);
+      ctx.closePath();
+      ctx.fill();
+
+      // Outer molten fireball body
+      ctx.fillStyle = this.isVoid ? '#2e1065' : '#dc2626';
+      ctx.strokeStyle = this.isVoid ? '#c084fc' : '#fbbf24';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner bright molten ring
       ctx.fillStyle = this.isVoid ? '#9333ea' : '#f97316';
       ctx.beginPath();
-      ctx.arc(fb.x, fb.y, fb.radius * 0.65, 0, Math.PI * 2);
+      ctx.arc(r * 0.12, 0, r * 0.66, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = this.isVoid ? '#f0abfc' : '#fef08a';
+      // White-hot forward core
+      ctx.fillStyle = this.isVoid ? '#f5d0fe' : '#fef08a';
       ctx.beginPath();
-      ctx.arc(fb.x, fb.y, fb.radius * 0.32, 0, Math.PI * 2);
+      ctx.arc(r * 0.22, 0, r * 0.34, 0, Math.PI * 2);
       ctx.fill();
-
-      ctx.strokeStyle = this.isVoid ? '#c084fc' : '#fbbf24';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.restore();
     }
 
-    // 10. Draw Bouncing Fireballs (22px)
+    // 10. Draw Bouncing Fireballs (Spinning Spiky Magma Saw-Orbs)
     for (const bfb of this.bouncingFireballs) {
-      ctx.fillStyle = this.isVoid ? '#0f0717' : '#991b1b';
-      ctx.beginPath();
-      ctx.arc(bfb.x, bfb.y, bfb.radius, 0, Math.PI * 2);
-      ctx.fill();
+      const r = bfb.radius || 22;
+      const spin = nowSec * 1.8 + (bfb.bouncesLeft || 0);
+      ctx.save();
+      ctx.translate(bfb.x, bfb.y);
+      ctx.rotate(spin);
 
+      // 8-tooth spinning magma saw exterior
+      const spikes = 8;
+      ctx.fillStyle = this.isVoid ? '#1e1b4b' : '#991b1b';
+      ctx.strokeStyle = this.isVoid ? '#d8b4fe' : '#fed7aa';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const rad = i % 2 === 0 ? r * 1.12 : r * 0.80;
+        const a = (Math.PI * i) / spikes;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner pulsing magma core
       ctx.fillStyle = this.isVoid ? '#9333ea' : '#ea580c';
       ctx.beginPath();
-      ctx.arc(bfb.x, bfb.y, bfb.radius * 0.68, 0, Math.PI * 2);
+      ctx.arc(0, 0, r * 0.64, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = this.isVoid ? '#e879f9' : '#fef08a';
+      // Rotating inner diamond core
+      ctx.fillStyle = this.isVoid ? '#f0abfc' : '#fef08a';
+      const dr = r * 0.36;
       ctx.beginPath();
-      ctx.arc(bfb.x, bfb.y, bfb.radius * 0.35, 0, Math.PI * 2);
+      ctx.moveTo(0, -dr);
+      ctx.lineTo(dr, 0);
+      ctx.lineTo(0, dr);
+      ctx.lineTo(-dr, 0);
+      ctx.closePath();
       ctx.fill();
-
-      ctx.strokeStyle = this.isVoid ? '#c084fc' : '#fed7aa';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
+      ctx.restore();
     }
 
     // 11. Draw Elemental Body (Scaled Up to 50px radius)
@@ -15235,13 +16688,179 @@ class FireElemental {
 
     ctx.restore();
 
-    // 12. Draw Catalyst Fireball Summons
+    // 12. Draw Catalyst Fireball Summons & New Projectile Types
+    this.drawNewProjectiles(ctx);
     this.drawFireballSummons(ctx);
 
     // 13. Draw Particles
     this.drawParticles(ctx);
 
     ctx.restore();
+  }
+
+  drawNewProjectiles(ctx) {
+    // A. Orb Lasers (from Bouncing Fireball Summon 4s choice)
+    for (const ol of this.orbLasers) {
+      const lx2 = ol.x + Math.cos(ol.angle) * ol.length;
+      const ly2 = ol.y + Math.sin(ol.angle) * ol.length;
+      ctx.save();
+      if (ol.state === 'telegraph') {
+        const prog = Math.min(1, ol.timer / Math.max(0.05, ol.telegraphTime));
+        const fadeIn = Math.min(1, ol.timer / 0.12);
+        ctx.globalAlpha = fadeIn;
+        ctx.strokeStyle = ol.isVoid ? `rgba(192, 132, 252, ${0.22 + prog * 0.35})` : `rgba(251, 146, 60, ${0.22 + prog * 0.35})`;
+        ctx.lineWidth = ol.width * (0.4 + 0.6 * prog);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(ol.x, ol.y);
+        ctx.lineTo(lx2, ly2);
+        ctx.stroke();
+
+        ctx.strokeStyle = ol.isVoid ? '#f5d0fe' : '#fef08a';
+        ctx.lineWidth = 2.0;
+        ctx.setLineDash([10, 7]);
+        ctx.lineDashOffset = -ol.timer * 85;
+        ctx.beginPath();
+        ctx.moveTo(ol.x, ol.y);
+        ctx.lineTo(lx2, ly2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineDashOffset = 0;
+      } else {
+        const anim = this.getLaserAnimState(ol.timer, ol.fireTime);
+        const curW = Math.max(1, ol.width * anim.widthScale);
+        const curLen = ol.length * anim.lengthScale;
+        const ex = ol.x + Math.cos(ol.angle) * curLen;
+        const ey = ol.y + Math.sin(ol.angle) * curLen;
+        ctx.globalAlpha = anim.alpha;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = ol.isVoid ? '#9333ea' : '#ea580c';
+        ctx.lineWidth = curW;
+        ctx.beginPath(); ctx.moveTo(ol.x, ol.y); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.strokeStyle = ol.isVoid ? '#f5d0fe' : '#fef08a';
+        ctx.lineWidth = curW * 0.35;
+        ctx.beginPath(); ctx.moveTo(ol.x, ol.y); ctx.lineTo(ex, ey); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // B. Sine-Wave Flame Serpents
+    for (const wb of this.waveBolts) {
+      if (wb.trail.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = wb.isVoid ? 'rgba(192, 132, 252, 0.55)' : 'rgba(251, 146, 60, 0.60)';
+        ctx.lineWidth = wb.radius * 0.9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(wb.trail[0].x, wb.trail[0].y);
+        for (let t = 1; t < wb.trail.length; t++) ctx.lineTo(wb.trail[t].x, wb.trail[t].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      const ang = Math.atan2(wb.vy || 0, wb.vx || 1);
+      ctx.save();
+      ctx.translate(wb.x, wb.y);
+      ctx.rotate(ang);
+      ctx.fillStyle = wb.isVoid ? '#a855f7' : '#f97316';
+      ctx.strokeStyle = wb.isVoid ? '#f5d0fe' : '#fef08a';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(wb.radius * 1.4, 0);
+      ctx.quadraticCurveTo(0, -wb.radius, -wb.radius * 1.2, 0);
+      ctx.quadraticCurveTo(0, wb.radius, wb.radius * 1.4, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // C. Curving Bladed Ember Disks (4-Blade Spinning Chakrams)
+    for (const ed of this.emberDisks) {
+      const r = ed.radius;
+      ctx.save();
+      ctx.translate(ed.x, ed.y);
+      ctx.rotate(ed.rot);
+      ctx.fillStyle = ed.isVoid ? '#581c87' : '#dc2626';
+      ctx.strokeStyle = ed.isVoid ? '#e879f9' : '#fde047';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let b = 0; b < 4; b++) {
+        const a = (b * Math.PI) / 2;
+        ctx.moveTo(Math.cos(a) * r * 0.35, Math.sin(a) * r * 0.35);
+        ctx.quadraticCurveTo(Math.cos(a + 0.4) * r * 1.25, Math.sin(a + 0.4) * r * 1.25, Math.cos(a + 0.85) * r * 1.1, Math.sin(a + 0.85) * r * 1.1);
+        ctx.lineTo(Math.cos(a + 0.7) * r * 0.35, Math.sin(a + 0.7) * r * 0.35);
+      }
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // D. Splitting Cluster Nova Bombs
+    for (const cb of this.clusterBombs) {
+      const pct = 1 - Math.max(0, cb.fuse / Math.max(0.1, cb.maxFuse));
+      const r = cb.radius * (1 + Math.sin(pct * Math.PI * 6) * 0.08);
+      ctx.save();
+      ctx.translate(cb.x, cb.y);
+      ctx.rotate(cb.rot);
+      ctx.strokeStyle = cb.isVoid ? '#e879f9' : '#fde047';
+      ctx.lineWidth = 2.0;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.32, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = cb.isVoid ? '#3b0764' : '#991b1b';
+      ctx.strokeStyle = cb.isVoid ? '#c084fc' : '#f97316';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = pct > 0.7 ? '#ffffff' : '#fef08a';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * (0.38 + pct * 0.25), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // E. Lock-On Seeker Sparks
+    for (const hsp of this.homingSparks) {
+      const r = hsp.radius;
+      ctx.save();
+      ctx.translate(hsp.x, hsp.y);
+      ctx.rotate(hsp.angle);
+      ctx.fillStyle = hsp.isVoid ? 'rgba(232, 121, 249, 0.42)' : 'rgba(251, 191, 36, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(-r * 2.6, 0);
+      ctx.lineTo(0, r * 0.55);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = hsp.isVoid ? '#d946ef' : '#f59e0b';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(r * 1.5, 0);
+      ctx.lineTo(-r * 0.5, -r * 0.85);
+      ctx.lineTo(-r * 0.15, 0);
+      ctx.lineTo(-r * 0.5, r * 0.85);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -15879,7 +17498,7 @@ class RockGolem {
         width: 12,
         isVoid: lotus.isVoid,
         trail: [],
-        life: 2.8
+        life: 16.0
       });
     }
 
@@ -16080,6 +17699,7 @@ class RockGolem {
         }
       }
       if (bHit) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(b.x, b.y, b.radius, this.isVoid ? '#a855f7' : '#a8a29e', '#f5f5f4');
         this.boulders.splice(bIdx, 1);
         continue;
       }
@@ -16107,6 +17727,7 @@ class RockGolem {
               isVoid: b.isVoid
             });
           }
+          if (window.bulletVFX) window.bulletVFX.spawnPop(b.x, b.y, b.radius * 1.15, this.isVoid ? '#c084fc' : '#d6d3d1', '#fef08a');
           this.boulders.splice(bIdx, 1);
           continue;
         }
@@ -16130,6 +17751,7 @@ class RockGolem {
       }
 
       if (b.life <= 0 || Math.abs(b.x) > hs + 80 || Math.abs(b.y) > hs + 80) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(b.x, b.y, b.radius, this.isVoid ? '#9333ea' : '#78716c', '#e7e5e4');
         this.boulders.splice(bIdx, 1);
       }
     }
@@ -16211,6 +17833,7 @@ class RockGolem {
       }
       if (petalHit) {
         this.spawnDebris(p.x, p.y, 6);
+        if (window.bulletVFX) window.bulletVFX.spawnPop(p.x, p.y, 11, p.isVoid ? '#c084fc' : '#d6d3d1', '#ffffff');
         this.rockPetals.splice(pIdx, 1);
         continue;
       }
@@ -16218,6 +17841,7 @@ class RockGolem {
       // Hit boundary or expired
       if (Math.abs(p.x) > hs || Math.abs(p.y) > hs || p.life <= 0) {
         this.spawnDebris(p.x, p.y, 4);
+        if (window.bulletVFX) window.bulletVFX.spawnPop(p.x, p.y, 9, p.isVoid ? '#a855f7' : '#a8a29e', '#f5f5f4');
         this.rockPetals.splice(pIdx, 1);
       }
     }
@@ -16857,24 +18481,60 @@ class RockGolem {
 
     for (const b of this.boulders) {
       if (!b || b.x === undefined || b.y === undefined) continue;
+      const moveAng = Math.atan2(b.vy || 0, b.vx || 1);
+      const r = b.radius || 14;
+
+      // Subtle stone dust wake behind rolling boulder
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(moveAng);
+      ctx.fillStyle = this.isVoid ? 'rgba(168, 85, 247, 0.22)' : 'rgba(168, 162, 158, 0.24)';
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.72);
+      ctx.lineTo(-r * 1.9, 0);
+      ctx.lineTo(0, r * 0.72);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Faceted Angular Spinning Granite / Void Polyhedron Boulder
       ctx.save();
       ctx.translate(b.x, b.y);
       ctx.rotate(b.rotAngle || 0);
 
+      const sides = b.isBoulder ? 7 : 5;
       ctx.fillStyle = this.isVoid ? '#3b0764' : '#44403c';
       ctx.strokeStyle = this.isVoid ? '#c084fc' : '#d6d3d1';
-      ctx.lineWidth = b.isBoulder ? 3.0 : 2.0;
-
+      ctx.lineWidth = b.isBoulder ? 2.8 : 1.9;
       ctx.beginPath();
-      ctx.arc(0, 0, b.radius, 0, Math.PI * 2);
+      for (let i = 0; i < sides; i++) {
+        const a = (i / sides) * Math.PI * 2;
+        const rad = r * (i % 2 === 0 ? 1.04 : 0.86);
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Clean subtle inner shade (no messy cross lines)
-      ctx.fillStyle = this.isVoid ? '#581c87' : '#57534e';
+      // Lit upper rock facet
+      ctx.fillStyle = this.isVoid ? '#6b21a8' : '#78716c';
       ctx.beginPath();
-      ctx.arc(-b.radius * 0.28, -b.radius * 0.28, b.radius * 0.48, 0, Math.PI * 2);
+      ctx.moveTo(-r * 0.45, -r * 0.42);
+      ctx.lineTo(r * 0.35, -r * 0.48);
+      ctx.lineTo(r * 0.12, r * 0.10);
+      ctx.lineTo(-r * 0.52, r * 0.05);
+      ctx.closePath();
       ctx.fill();
+
+      // Glowing core seam (fissure)
+      ctx.strokeStyle = this.isVoid ? '#e879f9' : '#f59e0b';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.35, r * 0.15);
+      ctx.lineTo(0, -r * 0.08);
+      ctx.lineTo(r * 0.32, r * 0.22);
+      ctx.stroke();
 
       ctx.restore();
     }
@@ -18099,7 +19759,7 @@ class Conjurer {
             vy: Math.sin(s.facingAngle) * bSpeed,
             radius: 6,
             color: s.isVoid ? '#e879f9' : '#fbbf24',
-            life: 3.5
+            life: 16.0
           });
           if (window.sounds && window.sounds.playBlade) window.sounds.playBlade();
         };
@@ -18177,6 +19837,7 @@ class Conjurer {
         const dToP = Math.hypot(target.x - sb.x, target.y - sb.y);
         if (dToP < target.radius + sb.radius) {
           target.takeDamage(1);
+          if (window.bulletVFX) window.bulletVFX.spawnPop(sb.x, sb.y, sb.radius || 7, '#f43f5e', '#fecdd3');
           this.soldierBullets.splice(sbIdx, 1);
           sbHit = true;
           break;
@@ -18185,6 +19846,7 @@ class Conjurer {
       if (sbHit) continue;
 
       if (Math.abs(sb.x) > hs || Math.abs(sb.y) > hs || sb.life <= 0) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(sb.x, sb.y, sb.radius || 7, '#f43f5e', '#ffe4e6');
         this.soldierBullets.splice(sbIdx, 1);
       }
     }
@@ -18249,7 +19911,7 @@ class Conjurer {
                 vy: Math.sin(m.shootAngle) * bSpd,
                 radius: 7,
                 color: '#e879f9',
-                life: 3.5
+                life: 16.0
               });
               if (window.sounds && window.sounds.playMagicBlink) window.sounds.playMagicBlink();
             }
@@ -18282,6 +19944,7 @@ class Conjurer {
         const dToP = Math.hypot(target.x - mb.x, target.y - mb.y);
         if (dToP < target.radius + mb.radius) {
           target.takeDamage(1);
+          if (window.bulletVFX) window.bulletVFX.spawnPop(mb.x, mb.y, mb.radius || 9, mb.color || '#c084fc', '#ffffff');
           this.maskBullets.splice(mbIdx, 1);
           mbHit = true;
           break;
@@ -18290,6 +19953,7 @@ class Conjurer {
       if (mbHit) continue;
 
       if (Math.abs(mb.x) > hs || Math.abs(mb.y) > hs || mb.life <= 0) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(mb.x, mb.y, mb.radius || 9, mb.color || '#c084fc', '#ffffff');
         this.maskBullets.splice(mbIdx, 1);
       }
     }
@@ -18326,7 +19990,7 @@ class Conjurer {
             suit: suits[i + 1],
             color: '#c084fc',
             trail: [],
-            life: 3.5
+            life: 16.0
           });
         }
         if (window.sounds && window.sounds.playBlade) window.sounds.playBlade();
@@ -18379,7 +20043,7 @@ class Conjurer {
             vy: Math.sin(a) * spd,
             radius: 6,
             color: '#c084fc',
-            life: 3.0
+            life: 16.0
           });
         }
         if (window.sounds && window.sounds.playBlade) window.sounds.playBlade();
@@ -19179,18 +20843,46 @@ class Conjurer {
 
   drawMaskBullets(ctx) {
     for (const mb of this.maskBullets) {
+      const ang = Math.atan2(mb.vy || 0, mb.vx || 1);
+      const r = mb.radius || 9;
       ctx.save();
-      ctx.fillStyle = mb.color;
-      ctx.shadowColor = mb.color;
-      ctx.shadowBlur = 12;
-      ctx.beginPath();
-      ctx.arc(mb.x, mb.y, mb.radius, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.translate(mb.x, mb.y);
+      ctx.rotate(ang);
 
-      // Bright inner core
+      // Tapered arcane motion streak
+      ctx.fillStyle = mb.color;
+      ctx.globalAlpha = 0.4;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.65);
+      ctx.lineTo(-r * 2.5, 0);
+      ctx.lineTo(0, r * 0.65);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+
+      // Sharp diamond arcane shard
+      ctx.fillStyle = mb.color;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.4;
+      ctx.shadowColor = mb.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(r * 1.35, 0);
+      ctx.lineTo(-r * 0.15, -r * 0.85);
+      ctx.lineTo(-r * 1.1, 0);
+      ctx.lineTo(-r * 0.15, r * 0.85);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Bright inner diamond core
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(mb.x, mb.y, mb.radius * 0.45, 0, Math.PI * 2);
+      ctx.moveTo(r * 0.65, 0);
+      ctx.lineTo(0, -r * 0.35);
+      ctx.lineTo(-r * 0.45, 0);
+      ctx.lineTo(0, r * 0.35);
+      ctx.closePath();
       ctx.fill();
       ctx.restore();
     }
@@ -19640,6 +21332,7 @@ class TheAncient {
     this.isVoid = (difficulty === 'void');
     this.remainingTime = 300;
     this.laserVolleyCount = 0;
+    this._runToken = (this._runToken || 0) + 1;
     this.maxHealth = 1150;
     this.health = 1150;
     this.damageLagHealth = 1150;
@@ -19841,30 +21534,37 @@ class TheAncient {
     const timeProg = Math.max(0, Math.min(1, (300 - (this.remainingTime ?? 300)) / 300));
     const hpProg = (this.maxHealth > 0) ? Math.max(0, Math.min(1, 1 - (this.health / this.maxHealth))) : 0;
     const p = Math.max(timeProg, hpProg);
-    const vCount = Math.min(12, this.laserVolleyCount || 0);
-    return 1.50 * Math.pow(2.40, p) * Math.pow(1.07, vCount) * (this.isVoid ? 1.32 : 1.0);
+    const vCount = Math.min(10, this.laserVolleyCount || 0);
+    if (this.difficulty === 'easy') return 1.00 * Math.pow(1.40, p) * Math.pow(1.03, Math.min(6, vCount));
+    if (this.difficulty === 'normal') return 1.15 * Math.pow(1.65, p) * Math.pow(1.04, Math.min(8, vCount));
+    if (this.difficulty === 'hard') return 1.28 * Math.pow(1.90, p) * Math.pow(1.05, vCount);
+    return 1.40 * Math.pow(2.15, p) * Math.pow(1.06, vCount) * (this.isVoid ? 1.25 : 1.0);
   }
 
   getVariedLaserWidth(baseWidth) {
+    // Only used for randomly appearing arena lasers (NOT boss-origin lasers!)
     const roll = Math.random();
     let mult = 1.0;
-    if (roll < 0.30) mult = 0.42 + Math.random() * 0.16;
-    else if (roll < 0.65) mult = 0.80 + Math.random() * 0.24;
-    else if (roll < 0.88) mult = 1.22 + Math.random() * 0.26;
-    else mult = 1.50 + Math.random() * 0.25;
-    return Math.max(12, Math.round(baseWidth * mult));
+    if (roll < 0.30) mult = 0.45 + Math.random() * 0.16;
+    else if (roll < 0.65) mult = 0.85 + Math.random() * 0.22;
+    else if (roll < 0.88) mult = 1.22 + Math.random() * 0.24;
+    else mult = 1.45 + Math.random() * 0.22;
+    return Math.max(14, Math.round(baseWidth * mult));
   }
 
   startLaserAttack(player) {
     this.laserVolleyCount = (this.laserVolleyCount || 0) + 1;
     const expSpeed = this.getExponentialLaserSpeed();
-    const beamCount = (this.isVoid ? 5 : (this.difficulty === 'nightmare' ? 4 : (this.difficulty === 'hard' ? 3 : 2))) + 4;
-    const baseCharge = this.isVoid ? 0.28 : (this.difficulty === 'nightmare' ? 0.36 : 0.46);
-    const chargeTime = Math.max(0.14, baseCharge / expSpeed);
-    const laserWidth = this.isVoid ? 82 : (this.difficulty === 'nightmare' ? 74 : 64);
+    const diff = this.difficulty;
+    const beamCount = this.isVoid ? 6 : (diff === 'nightmare' ? 5 : (diff === 'hard' ? 4 : (diff === 'normal' ? 3 : 2)));
+    const baseCharge = this.isVoid ? 0.56 : (diff === 'nightmare' ? 0.68 : (diff === 'hard' ? 0.80 : (diff === 'normal' ? 0.92 : 1.10)));
+    const minCharge = this.isVoid ? 0.22 : (diff === 'nightmare' ? 0.26 : (diff === 'hard' ? 0.34 : (diff === 'normal' ? 0.44 : 0.60)));
+    const chargeTime = Math.max(minCharge, baseCharge / expSpeed);
+    // Boss-generated lasers: constant medium-big width (no random size variation)
+    const laserWidth = this.isVoid ? 54 : (diff === 'nightmare' ? 50 : (diff === 'hard' ? 46 : 42));
 
     const baseAngle = Math.atan2(player.y - this.y, player.x - this.x);
-    const fanSpread = Math.min(1.65, 0.22 * (beamCount - 1));
+    const fanSpread = beamCount > 1 ? Math.min(1.45, 0.26 * (beamCount - 1)) : 0;
 
     for (let i = 0; i < beamCount; i++) {
       const offset = beamCount === 1 ? 0 : -fanSpread / 2 + (i / (beamCount - 1)) * fanSpread;
@@ -19874,10 +21574,10 @@ class TheAncient {
         x: this.x,
         y: this.y,
         angle: angle,
-        width: this.getVariedLaserWidth(laserWidth),
-        chargeTime: Math.max(0.12, chargeTime * Math.pow(0.95, i)),
+        width: laserWidth,
+        chargeTime: chargeTime,
         chargeTimer: 0,
-        fireDuration: Math.max(0.16, 0.26 / Math.pow(expSpeed, 0.3)),
+        fireDuration: Math.max(0.20, 0.30 / Math.pow(expSpeed, 0.25)),
         fireTimer: 0,
         state: 'charging',
         color: this.isVoid ? '#c084fc' : '#ef4444'
@@ -19891,10 +21591,12 @@ class TheAncient {
     this.laserVolleyCount = (this.laserVolleyCount || 0) + 1;
     const expSpeed = this.getExponentialLaserSpeed();
     const hs = this.arena.halfSize;
-    const beamWidth = this.isVoid ? 72 : 58;
-    const baseCharge = this.isVoid ? 0.44 : 0.62;
-    const chargeTime = Math.max(0.16, baseCharge / expSpeed);
-    const count = (this.isVoid ? 4 : (this.difficulty === 'nightmare' ? 3 : 2)) + 4;
+    const diff = this.difficulty;
+    const beamWidth = this.isVoid ? 58 : (diff === 'nightmare' ? 52 : 44);
+    const baseCharge = this.isVoid ? 0.64 : (diff === 'nightmare' ? 0.78 : (diff === 'hard' ? 0.90 : (diff === 'normal' ? 1.02 : 1.22)));
+    const minCharge = this.isVoid ? 0.26 : (diff === 'nightmare' ? 0.32 : (diff === 'hard' ? 0.40 : (diff === 'normal' ? 0.50 : 0.68)));
+    const chargeTime = Math.max(minCharge, baseCharge / expSpeed);
+    const count = this.isVoid ? 8 : (diff === 'nightmare' ? 6 : (diff === 'hard' ? 5 : (diff === 'normal' ? 4 : 3)));
 
     for (let i = 0; i < count; i++) {
       const isHorizontal = i % 2 === 0;
@@ -19904,9 +21606,9 @@ class TheAncient {
         isHorizontal: isHorizontal,
         pos: offset,
         width: this.getVariedLaserWidth(beamWidth),
-        chargeTime: Math.max(0.14, chargeTime * Math.pow(0.94, i)),
+        chargeTime: Math.max(minCharge, chargeTime * Math.pow(0.95, i)),
         chargeTimer: 0,
-        fireDuration: Math.max(0.18, 0.30 / Math.pow(expSpeed, 0.3)),
+        fireDuration: Math.max(0.20, 0.32 / Math.pow(expSpeed, 0.25)),
         fireTimer: 0,
         state: 'charging',
         color: this.isVoid ? '#e879f9' : '#f97316'
@@ -20402,7 +22104,7 @@ class TheAncient {
         angle: a,
         length: 20,
         width: 10,
-        life: 2.5,
+        life: 16.0,
         isVoid: false
       });
     }
@@ -20754,7 +22456,7 @@ class TheAncient {
             vx: Math.cos(a) * ringSpeed,
             vy: Math.sin(a) * ringSpeed,
             radius: 13,
-            life: 3.5,
+            life: 16.0,
             color: fb.color || '#f97316',
             fromSummon: true
           });
@@ -20764,6 +22466,7 @@ class TheAncient {
 
       if (fb.life <= 0) {
         this.spawnSparks(fb.x, fb.y, 8, '#f97316');
+        if (window.bulletVFX) window.bulletVFX.spawnPop(fb.x, fb.y, fb.radius || 16, '#f97316', '#fef08a');
         this.catalystFireballs.splice(fbIdx, 1);
       }
     }
@@ -20780,6 +22483,7 @@ class TheAncient {
         const dToP = Math.hypot(target.x - f.x, target.y - f.y);
         if (dToP < target.radius + f.radius) {
           target.takeDamage(1);
+          if (window.bulletVFX) window.bulletVFX.spawnPop(f.x, f.y, f.radius || 10, f.color || '#f97316', '#fef08a');
           this.fireballs.splice(fIdx, 1);
           fHit = true;
           break;
@@ -20787,6 +22491,7 @@ class TheAncient {
       }
       if (fHit) continue;
       if (Math.abs(f.x) > hs || Math.abs(f.y) > hs || f.life <= 0) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(f.x, f.y, f.radius || 10, f.color || '#f97316', '#fef08a');
         this.fireballs.splice(fIdx, 1);
       }
     }
@@ -21371,6 +23076,7 @@ class TheAncient {
         const dToP = Math.hypot(target.x - cm.x, target.y - cm.y);
         if (dToP < target.radius + cm.radius) {
           target.takeDamage(1);
+          if (window.bulletVFX) window.bulletVFX.spawnPop(cm.x, cm.y, cm.radius || 9, '#c084fc', '#fef08a');
           this.chronosMissiles.splice(cmIdx, 1);
           cmHit = true;
           break;
@@ -21378,6 +23084,7 @@ class TheAncient {
       }
       if (cmHit) continue;
       if (Math.abs(cm.x) > hs || Math.abs(cm.y) > hs || cm.life <= 0) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(cm.x, cm.y, cm.radius || 9, '#c084fc', '#f3e8ff');
         this.chronosMissiles.splice(cmIdx, 1);
       }
     }
@@ -22238,18 +23945,37 @@ class TheAncient {
   }
 
   drawCatalystFireballs(ctx) {
+    const spin = (this.animTimer || 0) * 4.5;
     for (const fb of this.catalystFireballs) {
+      const r = fb.radius || 16;
       ctx.save();
-      ctx.fillStyle = '#f97316';
-      ctx.shadowColor = '#ef4444';
-      ctx.shadowBlur = 16;
+      ctx.translate(fb.x, fb.y);
+
+      // Spinning solar corona ring
+      ctx.save();
+      ctx.rotate(spin);
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2.0;
+      ctx.setLineDash([6, 5]);
       ctx.beginPath();
-      ctx.arc(fb.x, fb.y, fb.radius, 0, Math.PI * 2);
+      ctx.arc(0, 0, r * 1.28, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      ctx.fillStyle = '#ea580c';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.0;
+      ctx.shadowColor = '#ef4444';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.stroke();
 
       ctx.fillStyle = '#fef08a';
       ctx.beginPath();
-      ctx.arc(fb.x, fb.y, fb.radius * 0.5, 0, Math.PI * 2);
+      ctx.arc(0, 0, r * 0.48, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
@@ -22258,12 +23984,33 @@ class TheAncient {
 
   drawFireballs(ctx) {
     for (const f of this.fireballs) {
+      const ang = Math.atan2(f.vy || 0, f.vx || 1);
+      const r = f.radius || 10;
       ctx.save();
-      ctx.fillStyle = f.color;
-      ctx.shadowColor = f.color;
+      ctx.translate(f.x, f.y);
+      ctx.rotate(ang);
+
+      // Tapered flame tail
+      ctx.fillStyle = f.color || '#f97316';
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.78);
+      ctx.lineTo(-r * 2.4, 0);
+      ctx.lineTo(0, r * 0.78);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+
+      ctx.fillStyle = f.color || '#f97316';
+      ctx.shadowColor = f.color || '#f97316';
       ctx.shadowBlur = 10;
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath();
+      ctx.arc(r * 0.2, 0, r * 0.42, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -22271,12 +24018,39 @@ class TheAncient {
 
   drawChronosMissiles(ctx) {
     for (const cm of this.chronosMissiles) {
+      const ang = Math.atan2(cm.vy || 0, cm.vx || 1);
+      const r = cm.radius || 9;
       ctx.save();
-      ctx.fillStyle = '#c084fc';
+      ctx.translate(cm.x, cm.y);
+      ctx.rotate(ang);
+
+      // Golden-violet wake streak
+      ctx.fillStyle = 'rgba(192, 132, 252, 0.42)';
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.3, -r * 0.55);
+      ctx.lineTo(-r * 2.8, 0);
+      ctx.lineTo(-r * 0.3, r * 0.55);
+      ctx.closePath();
+      ctx.fill();
+
+      // Sleek winged Chronos dart
+      ctx.fillStyle = '#a855f7';
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 1.5;
       ctx.shadowColor = '#9333ea';
       ctx.shadowBlur = 10;
       ctx.beginPath();
-      ctx.arc(cm.x, cm.y, cm.radius, 0, Math.PI * 2);
+      ctx.moveTo(r * 1.5, 0);
+      ctx.lineTo(-r * 0.6, -r * 0.95);
+      ctx.lineTo(-r * 0.2, 0);
+      ctx.lineTo(-r * 0.6, r * 0.95);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(r * 0.35, 0, r * 0.26, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -22595,6 +24369,7 @@ class VoidGod {
     this.isVoid = (difficulty === 'void');
     this.remainingTime = 300;
     this.laserVolleyCount = 0;
+    this._runToken = (this._runToken || 0) + 1;
     this.maxHealth = 1500;
     this.health = 1500;
     this.damageLagHealth = 1500;
@@ -22678,11 +24453,10 @@ class VoidGod {
   // ATTACK ROTATION & FAST MULTI-ATTACK LAYERING
   // ==========================================================================
   executeAttackRotation(player) {
+    // Removed 2-dot crossing lasers; focuses on wide aimed lasers, ocular rings, lattices & orb storms
     const attacks = [
       'tripleLaser',
       'laserCircle',
-      'crossingLasers',
-      'simultaneousLasers',
       'spikeAreas',
       'chaosLaserBarrage',
       'arenaLattice',
@@ -22741,43 +24515,51 @@ class VoidGod {
     const timeProg = Math.max(0, Math.min(1, (300 - (this.remainingTime ?? 300)) / 300));
     const hpProg = (this.maxHealth > 0) ? Math.max(0, Math.min(1, 1 - (this.health / this.maxHealth))) : 0;
     const p = Math.max(timeProg, hpProg);
-    const vCount = Math.min(12, this.laserVolleyCount || 0);
-    return 1.50 * Math.pow(2.40, p) * Math.pow(1.07, vCount) * (this.isVoid ? 1.32 : 1.0);
+    const vCount = Math.min(10, this.laserVolleyCount || 0);
+    if (this.difficulty === 'easy') return 1.00 * Math.pow(1.40, p) * Math.pow(1.03, Math.min(6, vCount));
+    if (this.difficulty === 'normal') return 1.15 * Math.pow(1.65, p) * Math.pow(1.04, Math.min(8, vCount));
+    if (this.difficulty === 'hard') return 1.28 * Math.pow(1.90, p) * Math.pow(1.05, vCount);
+    return 1.40 * Math.pow(2.15, p) * Math.pow(1.06, vCount) * (this.isVoid ? 1.25 : 1.0);
   }
 
   getVariedLaserWidth(baseWidth) {
+    // Only used for randomly appearing arena lattice lasers (NOT boss-origin lasers!)
     const roll = Math.random();
     let mult = 1.0;
-    if (roll < 0.30) mult = 0.42 + Math.random() * 0.16;
-    else if (roll < 0.65) mult = 0.80 + Math.random() * 0.24;
-    else if (roll < 0.88) mult = 1.22 + Math.random() * 0.26;
-    else mult = 1.50 + Math.random() * 0.25;
-    return Math.max(12, Math.round(baseWidth * mult));
+    if (roll < 0.30) mult = 0.45 + Math.random() * 0.16;
+    else if (roll < 0.65) mult = 0.85 + Math.random() * 0.22;
+    else if (roll < 0.88) mult = 1.22 + Math.random() * 0.24;
+    else mult = 1.45 + Math.random() * 0.22;
+    return Math.max(14, Math.round(baseWidth * mult));
   }
 
   startTripleAimedLasers(player) {
     this.laserVolleyCount = (this.laserVolleyCount || 0) + 1;
     const expSpeed = this.getExponentialLaserSpeed();
+    const diff = this.difficulty;
     this.chargeGlow = 1.0;
     if (window.sounds && window.sounds.playBeam) window.sounds.playBeam();
 
     const baseAngle = Math.atan2(player.y - this.y, player.x - this.x);
-    const beamSpread = 0.21;
-    const laserWidth = this.isVoid ? 76 : (this.difficulty === 'nightmare' ? 68 : 60);
-    const baseCharge = this.isVoid ? 0.28 : (this.difficulty === 'nightmare' ? 0.34 : 0.42);
-    const chargeTime = Math.max(0.14, baseCharge / expSpeed);
+    const beamCount = this.isVoid ? 7 : (diff === 'nightmare' ? 6 : (diff === 'hard' ? 5 : (diff === 'normal' ? 4 : 3)));
+    const fanSpread = Math.min(1.50, 0.23 * (beamCount - 1));
+    // Boss-generated lasers: constant medium-big width (no random size variation)
+    const laserWidth = this.isVoid ? 54 : (diff === 'nightmare' ? 50 : (diff === 'hard' ? 46 : 42));
+    const baseCharge = this.isVoid ? 0.52 : (diff === 'nightmare' ? 0.64 : (diff === 'hard' ? 0.76 : (diff === 'normal' ? 0.88 : 1.06)));
+    const minCharge = this.isVoid ? 0.22 : (diff === 'nightmare' ? 0.26 : (diff === 'hard' ? 0.34 : (diff === 'normal' ? 0.44 : 0.58)));
+    const chargeTime = Math.max(minCharge, baseCharge / expSpeed);
 
-    // 7 beams (+4 over original 3) with varied sizes & rapid exponential ignition
-    for (let i = -3; i <= 3; i++) {
-      const angle = baseAngle + i * beamSpread;
+    for (let i = 0; i < beamCount; i++) {
+      const offset = beamCount === 1 ? 0 : -fanSpread / 2 + (i / (beamCount - 1)) * fanSpread;
+      const angle = baseAngle + offset;
       this.tripleLasers.push({
         x: this.x,
         y: this.y,
         angle: angle,
-        width: this.getVariedLaserWidth(laserWidth),
-        chargeTime: Math.max(0.12, chargeTime * Math.pow(0.95, Math.abs(i))),
+        width: laserWidth,
+        chargeTime: chargeTime,
         chargeTimer: 0,
-        fireDuration: Math.max(0.16, 0.26 / Math.pow(expSpeed, 0.3)),
+        fireDuration: Math.max(0.20, 0.30 / Math.pow(expSpeed, 0.25)),
         fireTimer: 0,
         state: 'charging'
       });
@@ -22795,9 +24577,10 @@ class VoidGod {
 
     if (window.sounds && window.sounds.playMagicBlink) window.sounds.playMagicBlink();
 
+    const runToken = this._runToken;
     for (let i = 0; i < count; i++) {
       setTimeout(() => {
-        if (!this.active) return;
+        if (!this.active || this._runToken !== runToken) return;
         let cx, cy;
         if (i === 0) {
           const a = Math.random() * Math.PI * 2;
@@ -22831,7 +24614,8 @@ class VoidGod {
 
   fireCircleThreeLasers(circle, player) {
     const aimToPlayer = Math.atan2(player.y - circle.y, player.x - circle.x);
-    const laserWidth = this.isVoid ? 46 : 38;
+    // Constant medium-big width for orb-generated lasers
+    const laserWidth = this.isVoid ? 42 : 36;
     const duration = 0.32;
 
     // 3 distinct outward directions, with 1 pointing directly at the player!
@@ -23177,29 +24961,33 @@ class VoidGod {
   }
 
   // ==========================================================================
-  // 6. CHAOS RAPID LASER BARRAGE (+4 Bursts, Exponentially Accelerating)
+  // 6. CHAOS RAPID LASER BARRAGE (Constant Medium-Big Boss Beams)
   // ==========================================================================
   startChaosLaserBarrage(player) {
     this.laserVolleyCount = (this.laserVolleyCount || 0) + 1;
     const expSpeed = this.getExponentialLaserSpeed();
-    const burstCount = (this.isVoid ? 8 : (this.difficulty === 'nightmare' ? 6 : 4)) + 4;
-    const baseInterval = Math.max(26, (this.isVoid ? 85 : 120) / expSpeed);
+    const diff = this.difficulty;
+    const burstCount = this.isVoid ? 9 : (diff === 'nightmare' ? 7 : (diff === 'hard' ? 6 : (diff === 'normal' ? 5 : 3)));
+    const baseInterval = Math.max(55, (this.isVoid ? 120 : (diff === 'easy' ? 210 : 150)) / expSpeed);
+    const chaosWidth = this.isVoid ? 42 : 36;
+    const minCharge = diff === 'easy' ? 0.42 : (diff === 'normal' ? 0.32 : 0.20);
 
+    const runToken = this._runToken;
     let cumDelay = 0;
     for (let i = 0; i < burstCount; i++) {
       const delayMs = Math.round(cumDelay);
-      cumDelay += Math.max(18, baseInterval * Math.pow(0.90, i));
+      cumDelay += Math.max(45, baseInterval * Math.pow(0.94, i));
       setTimeout(() => {
-        if (!this.active) return;
-        const angle = Math.atan2(player.y - this.y, player.x - this.x) + (Math.random() - 0.5) * 0.42;
+        if (!this.active || this._runToken !== runToken) return;
+        const angle = Math.atan2(player.y - this.y, player.x - this.x) + (Math.random() - 0.5) * 0.40;
         this.chaosLasers.push({
           x: this.x,
           y: this.y,
           angle: angle,
-          width: this.getVariedLaserWidth(this.isVoid ? 48 : 38),
-          chargeTime: Math.max(0.11, 0.18 / expSpeed),
+          width: chaosWidth,
+          chargeTime: Math.max(minCharge, 0.42 / expSpeed),
           chargeTimer: 0,
-          fireDuration: 0.16,
+          fireDuration: 0.20,
           fireTimer: 0,
           state: 'charging'
         });
@@ -23210,16 +24998,18 @@ class VoidGod {
   }
 
   // ==========================================================================
-  // 7. ARENA LASER LATTICE (+4 Beams, Varied Sizes, Exponential Speed)
+  // 7. ARENA LASER LATTICE (Randomly Appearing Lasers -> Varied Sizes!)
   // ==========================================================================
   startArenaLaserLattice(player) {
     this.laserVolleyCount = (this.laserVolleyCount || 0) + 1;
     const expSpeed = this.getExponentialLaserSpeed();
     const hs = this.arena.halfSize;
-    const beamCount = (this.isVoid ? 6 : (this.difficulty === 'nightmare' ? 4 : 3)) + 4;
-    const beamWidth = this.isVoid ? 60 : 48;
-    const baseCharge = this.isVoid ? 0.40 : 0.56;
-    const chargeTime = Math.max(0.15, baseCharge / expSpeed);
+    const diff = this.difficulty;
+    const beamCount = this.isVoid ? 8 : (diff === 'nightmare' ? 6 : (diff === 'hard' ? 5 : (diff === 'normal' ? 4 : 3)));
+    const beamWidth = this.isVoid ? 56 : (diff === 'nightmare' ? 50 : 42);
+    const baseCharge = this.isVoid ? 0.62 : (diff === 'nightmare' ? 0.76 : (diff === 'hard' ? 0.88 : (diff === 'normal' ? 1.00 : 1.20)));
+    const minCharge = this.isVoid ? 0.26 : (diff === 'nightmare' ? 0.32 : (diff === 'hard' ? 0.40 : (diff === 'normal' ? 0.50 : 0.68)));
+    const chargeTime = Math.max(minCharge, baseCharge / expSpeed);
 
     for (let i = 0; i < beamCount; i++) {
       const isHorizontal = i % 2 === 0;
@@ -23229,9 +25019,9 @@ class VoidGod {
         isHorizontal: isHorizontal,
         pos: pos,
         width: this.getVariedLaserWidth(beamWidth),
-        chargeTime: Math.max(0.13, chargeTime * Math.pow(0.94, i)),
+        chargeTime: Math.max(minCharge, chargeTime * Math.pow(0.95, i)),
         chargeTimer: 0,
-        fireDuration: Math.max(0.18, 0.28 / Math.pow(expSpeed, 0.3)),
+        fireDuration: Math.max(0.20, 0.30 / Math.pow(expSpeed, 0.25)),
         fireTimer: 0,
         state: 'charging'
       });
@@ -23247,9 +25037,10 @@ class VoidGod {
     const orbCount = this.isVoid ? 16 : 12;
     const speed = this.isVoid ? 560 : 460;
 
+    const runToken = this._runToken;
     for (let i = 0; i < orbCount; i++) {
       setTimeout(() => {
-        if (!this.active) return;
+        if (!this.active || this._runToken !== runToken) return;
         const angle = this.animTimer * 4.0 + (i / orbCount) * Math.PI * 4;
         this.chaosOrbs.push({
           x: this.x,
@@ -23259,8 +25050,9 @@ class VoidGod {
           radius: 11,
           color: '#c084fc',
           trail: [],
-          life: 3.2
+          life: 16.0
         });
+        if (window.sounds && window.sounds.playShoot && i % 2 === 0) window.sounds.playShoot();
       }, i * 65);
     }
 
@@ -23688,6 +25480,7 @@ class VoidGod {
         if (dToP < target.radius + co.radius) {
           target.takeDamage(1);
           this.spawnSparks(co.x, co.y, 8, co.color);
+          if (window.bulletVFX) window.bulletVFX.spawnPop(co.x, co.y, co.radius || 11, '#c084fc', '#f5d0fe');
           this.chaosOrbs.splice(coIdx, 1);
           coHit = true;
           break;
@@ -23696,6 +25489,7 @@ class VoidGod {
       if (coHit) continue;
 
       if (Math.abs(co.x) > hs || Math.abs(co.y) > hs || co.life <= 0) {
+        if (window.bulletVFX) window.bulletVFX.spawnPop(co.x, co.y, co.radius || 11, '#a855f7', '#e9d5ff');
         this.chaosOrbs.splice(coIdx, 1);
       }
     }
@@ -24445,28 +26239,47 @@ class VoidGod {
   // Draw Chaos Orbs
   // --------------------------------------------------------------------------
   drawChaosOrbs(ctx) {
+    const spin = (this.animTimer || 0) * 6.0;
     for (const co of this.chaosOrbs) {
+      const r = co.radius || 11;
       for (let t = 0; t < co.trail.length; t++) {
         const pt = co.trail[t];
-        const alpha = ((t + 1) / co.trail.length) * 0.35;
-        ctx.fillStyle = co.color;
-        ctx.globalAlpha = alpha;
+        const frac = (t + 1) / co.trail.length;
+        ctx.save();
+        ctx.globalAlpha = frac * 0.38;
+        ctx.fillStyle = co.color || '#a855f7';
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, co.radius * 0.7, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, r * (0.28 + frac * 0.46), 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 1.0;
+        ctx.restore();
       }
 
+      // Spinning Obsidian 4-Point Void Star with Violet Rim
       ctx.save();
-      ctx.fillStyle = '#000000';
-      ctx.beginPath();
-      ctx.arc(co.x, co.y, co.radius, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.translate(co.x, co.y);
+      ctx.rotate(spin + co.x * 0.02);
+
+      ctx.fillStyle = '#05020a';
       ctx.strokeStyle = '#c084fc';
       ctx.lineWidth = 2.0;
-      ctx.shadowColor = '#c084fc';
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#a855f7';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        const rad = i % 2 === 0 ? r * 1.25 : r * 0.58;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
       ctx.stroke();
+
+      // Glowing pink-violet void eye center
+      ctx.fillStyle = '#f0abfc';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
   }
@@ -27412,11 +29225,9 @@ class AttackSquareSystem {
 </script>
   <script>
 // ============================================================================
-// HEALTH CRATE & 3-SECOND SAFE SANCTUARY SYSTEM
-// - Occasionally drops a medical health crate at a random safe spot in the arena
-// - Standing still at the crate for 4.5 seconds opens it and heals +1 Health
-// - Spawns a compact 3-second Safe Zone around the pickup spot that protects
-//   players inside and blocks incoming enemy projectiles to give a small break
+// HEALTH PICKUP (+) SYSTEM
+// - Occasionally drops a medical (+) pickup at a random safe spot in the arena
+// - Touching the (+) immediately heals +1 Health (no stand-still, no safe zone)
 // ============================================================================
 
 class HealthCrateSystem {
@@ -27537,15 +29348,6 @@ class HealthCrateSystem {
       collector.phantasmHealth = Math.min(pMax, (collector.phantasmHealth || 0) + 1);
     }
 
-    // 2. Spawn a small 3-second Safe Area at the crate location to give a brief breather
-    this.safeZones.push({
-      x: cx,
-      y: cy,
-      radius: 82,
-      timer: 3.0,
-      maxTimer: 3.0
-    });
-
     // Audio feedback
     if (window.sounds) {
       if (window.sounds.playHolyChime) window.sounds.playHolyChime();
@@ -27557,10 +29359,10 @@ class HealthCrateSystem {
       x: cx,
       y: cy - 22,
       vy: -24,
-      text: healedNormal ? '+1 HEALTH • 3s SAFE ZONE' : 'FULL HP • 3s SAFE ZONE',
+      text: healedNormal ? '+1 HEALTH' : 'FULL HP',
       color: '#a7f3d0',
-      life: 1.5,
-      maxLife: 1.5
+      life: 1.3,
+      maxLife: 1.3
     });
 
     // Burst of soft emerald sparks
@@ -27604,16 +29406,9 @@ class HealthCrateSystem {
           if (!proj || proj.x === undefined || proj.y === undefined) continue;
           const pr = proj.radius || proj.r || proj.size || 8;
           if (Math.hypot(proj.x - sz.x, proj.y - sz.y) <= sz.radius + pr) {
-            this.sparks.push({
-              x: proj.x,
-              y: proj.y,
-              vx: (Math.random() - 0.5) * 60,
-              vy: (Math.random() - 0.5) * 60,
-              color: '#34d399',
-              size: 2.5,
-              life: 0.25,
-              maxLife: 0.25
-            });
+            if (window.bulletVFX) {
+              window.bulletVFX.spawnPop(proj.x, proj.y, pr, '#34d399', '#ecfdf5');
+            }
             arr.splice(i, 1);
           }
         }
@@ -27691,58 +29486,27 @@ class HealthCrateSystem {
         }
       }
     } else {
-      // Check if P1 or P2 is standing still at the crate for 4.5 seconds
+      // Instant touch pickup (no stand-still required!)
       const p1 = player;
       const p2 = (this.game.multiplayer && this.game.multiplayer.isCoopActive) ? this.game.multiplayer.player2 : null;
-      const checkStandingStillAtCrate = (p) => {
-        if (!p || p.isDowned || p.isDashing) return false;
-        const nearCrate = Math.hypot(p.x - c.x, p.y - c.y) <= c.radius + (p.radius || 7) + 18;
-        if (!nearCrate) return false;
-        const spd = Math.hypot(p.vx || 0, p.vy || 0);
-        return spd < 8; // Must stand still!
+      const isTouching = (p) => {
+        if (!p || p.isDowned) return false;
+        return Math.hypot(p.x - c.x, p.y - c.y) <= c.radius + (p.radius || 7) + 12;
       };
 
-      let standingPlayer = null;
-      if (checkStandingStillAtCrate(p1)) {
-        standingPlayer = p1;
-      } else if (checkStandingStillAtCrate(p2)) {
-        standingPlayer = p2;
+      if (isTouching(p1)) {
+        this.collectCrate(p1);
+        return;
+      } else if (isTouching(p2)) {
+        this.collectCrate(p2);
+        return;
       }
 
-      if (standingPlayer) {
-        c.isChanneling = true;
-        c.channelTimer = (c.channelTimer || 0) + dt;
-
-        // Soft channeling particles rising into crate
-        if (Math.random() < 0.45) {
-          const ang = Math.random() * Math.PI * 2;
-          const dist = 24 + Math.random() * 12;
-          this.sparks.push({
-            x: c.x + Math.cos(ang) * dist,
-            y: c.y + Math.sin(ang) * dist,
-            vx: -Math.cos(ang) * 45,
-            vy: -Math.sin(ang) * 45,
-            color: '#34d399',
-            size: 2.0,
-            life: 0.32,
-            maxLife: 0.32
-          });
-        }
-
-        if (c.channelTimer >= (c.requiredChannel || 4.5)) {
-          this.collectCrate(standingPlayer);
-        }
-      } else {
-        c.isChanneling = false;
-        c.channelTimer = 0; // Reset timer if player moves or steps away!
-
-        // Only decay crate floor lifetime when not being channeled
-        c.life -= dt;
-        if (c.life <= 0) {
-          this.crate = null;
-          this.spawnTimer = 18 + Math.random() * 8;
-          return;
-        }
+      c.life -= dt;
+      if (c.life <= 0) {
+        this.crate = null;
+        this.spawnTimer = 18 + Math.random() * 8;
+        return;
       }
     }
   }
@@ -27886,18 +29650,14 @@ class HealthCrateSystem {
 
       // Matte status label underneath plus sign
       if (c.landed) {
-        const remaining = Math.max(0, req - (c.channelTimer || 0));
-        const label = c.isChanneling
-          ? `OPENING... ${remaining.toFixed(1)}s`
-          : `STAND STILL (${req.toFixed(1)}s)`;
         ctx.font = 'bold 9.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.lineWidth = 2.4;
         ctx.strokeStyle = '#0f172a';
-        ctx.strokeText(label, 0, half + 25);
-        ctx.fillStyle = c.isChanneling ? '#bbf7d0' : '#86efac';
-        ctx.fillText(label, 0, half + 25);
+        ctx.strokeText('+1 HP', 0, half + 15);
+        ctx.fillStyle = '#86efac';
+        ctx.fillText('+1 HP', 0, half + 15);
       }
 
       ctx.restore();
@@ -28037,6 +29797,11 @@ class UIManager {
 
     this.btnSettings = document.getElementById('btn-settings');
     this.btnSettingsBack = document.getElementById('btn-settings-back');
+    this.btnSettingsClose = document.getElementById('btn-settings-close');
+    this.btnInstructions = document.getElementById('btn-instructions');
+    this.modalInstructions = document.getElementById('modal-instructions');
+    this.btnInstructionsClose = document.getElementById('btn-instructions-close');
+    this.btnInstructionsBack = document.getElementById('btn-instructions-back');
     this.menuBgCanvas = document.getElementById('menu-bg-canvas');
 
     // Selection Screen Elements
@@ -28120,13 +29885,14 @@ class UIManager {
     // Base (Normal): 500 Clear Bonus (surviving the Trial), 250 per Trial Challenge
     // Easy (1 step down from Normal): -150 Clear Bonus (350), -50 per Trial Challenge (200)
     // Every step up from Normal (Hard, Nightmare, Void Curse): +250 Clear Bonus, +25 per Trial Challenge
-    this.diffOrder = ['easy', 'normal', 'hard', 'nightmare'];
+    this.diffOrder = ['wilson', 'easy', 'normal', 'hard', 'nightmare'];
     this.difficultyPoints = {
-      easy:      { label: 'Easy',       clearPts: 350,  chalPts: 200 },
-      normal:    { label: 'Normal',     clearPts: 500,  chalPts: 250 },
-      hard:      { label: 'Hard',       clearPts: 750,  chalPts: 275 },
-      nightmare: { label: 'Nightmare',  clearPts: 1000, chalPts: 300 },
-      void:      { label: 'Void Curse', clearPts: 1250, chalPts: 325 }
+      wilson:    { label: 'Wilson Mode', clearPts: 200,  chalPts: 100 },
+      easy:      { label: 'Easy',        clearPts: 350,  chalPts: 200 },
+      normal:    { label: 'Normal',      clearPts: 500,  chalPts: 250 },
+      hard:      { label: 'Hard',        clearPts: 750,  chalPts: 275 },
+      nightmare: { label: 'Nightmare',   clearPts: 1000, chalPts: 300 },
+      void:      { label: 'Void Curse',  clearPts: 1250, chalPts: 325 }
     };
     this.trialCompletionPoints = 500;
     this.challengePoints = 250;
@@ -28494,6 +30260,59 @@ class UIManager {
         });
       });
     }
+
+    // 1b. INSTRUCTIONS button on Main Menu opens the dedicated Instructions modal
+    if (this.btnInstructions) {
+      this.btnInstructions.addEventListener('click', () => {
+        if (window.sounds) window.sounds.playClick();
+        if (this.modalInstructions) this.modalInstructions.classList.remove('hidden');
+      });
+    }
+    const closeInstructions = () => {
+      if (window.sounds) window.sounds.playClick();
+      if (this.modalInstructions) this.modalInstructions.classList.add('hidden');
+    };
+    if (this.btnInstructionsClose) this.btnInstructionsClose.addEventListener('click', closeInstructions);
+    if (this.btnInstructionsBack) this.btnInstructionsBack.addEventListener('click', closeInstructions);
+    if (this.modalInstructions) {
+      this.modalInstructions.addEventListener('click', (e) => {
+        if (e.target === this.modalInstructions) closeInstructions();
+      });
+    }
+
+    // Settings header X button & backdrop click
+    if (this.btnSettingsClose) {
+      this.btnSettingsClose.addEventListener('click', () => {
+        if (this.btnSettingsBack) this.btnSettingsBack.click();
+        else if (this.modalSettings) this.modalSettings.classList.add('hidden');
+      });
+    }
+    if (this.modalSettings) {
+      this.modalSettings.addEventListener('click', (e) => {
+        if (e.target === this.modalSettings) {
+          if (this.btnSettingsBack) this.btnSettingsBack.click();
+          else this.modalSettings.classList.add('hidden');
+        }
+      });
+    }
+    if (this.modalSaveManager) {
+      this.modalSaveManager.addEventListener('click', (e) => {
+        if (e.target === this.modalSaveManager) this.closeSaveManagerModal();
+      });
+    }
+
+    // Escape closes open UI modals cleanly
+    window.addEventListener('keydown', (e) => {
+      if (e.code !== 'Escape') return;
+      if (this.modalInstructions && !this.modalInstructions.classList.contains('hidden')) {
+        this.modalInstructions.classList.add('hidden');
+      } else if (this.modalSaveManager && !this.modalSaveManager.classList.contains('hidden')) {
+        this.closeSaveManagerModal();
+      } else if (this.modalSettings && !this.modalSettings.classList.contains('hidden')) {
+        if (this.btnSettingsBack) this.btnSettingsBack.click();
+        else this.modalSettings.classList.add('hidden');
+      }
+    });
 
     // 1b. LEADERBOARD button on Main Menu opens the Hall of Records & Leaderboard modal
     if (this.btnLeaderboard) {
@@ -29259,6 +31078,8 @@ class UIManager {
     this.screenGame.classList.add('hidden');
     this.modalPause.classList.add('hidden');
     this.modalSettings.classList.add('hidden');
+    if (this.modalInstructions) this.modalInstructions.classList.add('hidden');
+    if (this.modalSaveManager) this.modalSaveManager.classList.add('hidden');
     if (this.modalMultiplayer) this.modalMultiplayer.classList.add('hidden');
     this.modalDefeat.classList.add('hidden');
     if (this.modalVictory) this.modalVictory.classList.add('hidden');
@@ -29278,6 +31099,8 @@ class UIManager {
     this.screenGame.classList.add('hidden');
     this.modalPause.classList.add('hidden');
     this.modalSettings.classList.add('hidden');
+    if (this.modalInstructions) this.modalInstructions.classList.add('hidden');
+    if (this.modalSaveManager) this.modalSaveManager.classList.add('hidden');
     if (this.modalMultiplayer) this.modalMultiplayer.classList.add('hidden');
     this.modalDefeat.classList.add('hidden');
     if (this.modalVictory) this.modalVictory.classList.add('hidden');
@@ -29294,6 +31117,8 @@ class UIManager {
     this.screenGame.classList.add('hidden');
     this.modalPause.classList.add('hidden');
     this.modalSettings.classList.add('hidden');
+    if (this.modalInstructions) this.modalInstructions.classList.add('hidden');
+    if (this.modalSaveManager) this.modalSaveManager.classList.add('hidden');
     if (this.modalMultiplayer) this.modalMultiplayer.classList.add('hidden');
     this.modalDefeat.classList.add('hidden');
     if (this.modalVictory) this.modalVictory.classList.add('hidden');
@@ -29307,6 +31132,8 @@ class UIManager {
     this.screenGame.classList.add('hidden');
     this.modalPause.classList.add('hidden');
     this.modalSettings.classList.add('hidden');
+    if (this.modalInstructions) this.modalInstructions.classList.add('hidden');
+    if (this.modalSaveManager) this.modalSaveManager.classList.add('hidden');
     if (this.modalMultiplayer) this.modalMultiplayer.classList.add('hidden');
     this.modalDefeat.classList.add('hidden');
     if (this.modalVictory) this.modalVictory.classList.add('hidden');
@@ -29329,6 +31156,8 @@ class UIManager {
     this.screenGame.classList.remove('altar-realm-mode');
     this.modalPause.classList.add('hidden');
     this.modalSettings.classList.add('hidden');
+    if (this.modalInstructions) this.modalInstructions.classList.add('hidden');
+    if (this.modalSaveManager) this.modalSaveManager.classList.add('hidden');
     if (this.modalMultiplayer) this.modalMultiplayer.classList.add('hidden');
     this.modalDefeat.classList.add('hidden');
     if (this.modalVictory) this.modalVictory.classList.add('hidden');
@@ -29338,7 +31167,7 @@ class UIManager {
         this.hudDiffTag.textContent = 'Difficulty: Nightmare (Void Curse)';
         this.hudDiffTag.className = 'hud-diff-tag void';
       } else {
-        const diffNames = { easy: 'Easy', normal: 'Normal', hard: 'Hard', nightmare: 'Nightmare' };
+        const diffNames = { wilson: 'Wilson Mode', easy: 'Easy', normal: 'Normal', hard: 'Hard', nightmare: 'Nightmare' };
         this.hudDiffTag.textContent = `Difficulty: ${diffNames[this.selectedDifficulty] || 'Normal'}`;
         this.hudDiffTag.className = 'hud-diff-tag';
       }
@@ -29497,6 +31326,7 @@ class UIManager {
 
   showDefeatModal() {
     const subtitle = this.modalDefeat.querySelector('.dungeon-subtitle');
+    const isVoidCurse = Boolean((this.game && this.game.voidCurseActive) || this.selectedDifficulty === 'void');
     if (subtitle) {
       if (this.selectedMode === 'tier_5') {
         subtitle.textContent = '"You were defeated nice try."';
@@ -29505,23 +31335,17 @@ class UIManager {
       } else if (this.game.player.deathCause === 'abyss') {
         subtitle.textContent = 'You plummeted into the bottomless abyss after the ground collapsed!';
       } else if (this.selectedMode === 'tier_4') {
-        if (this.selectedDifficulty === 'void') {
-          subtitle.textContent = 'All 3 hearts were annihilated by The Void Ancient under the Void Curse!';
-        } else {
-          subtitle.textContent = 'All 3 hearts were obliterated by The Ancient!';
-        }
+        subtitle.textContent = isVoidCurse
+          ? 'All 3 hearts were annihilated by The Void Ancient under the Void Curse!'
+          : 'All 3 hearts were obliterated by The Ancient!';
       } else if (this.selectedMode === 'challenge_3') {
-        if (this.selectedDifficulty === 'void') {
-          subtitle.textContent = 'All 3 hearts were consumed by the Void Conjurer under the Void Curse!';
-        } else {
-          subtitle.textContent = 'All 3 hearts were depleted by The Conjurer!';
-        }
+        subtitle.textContent = isVoidCurse
+          ? 'All 3 hearts were consumed by the Void Conjurer under the Void Curse!'
+          : 'All 3 hearts were depleted by The Conjurer!';
       } else if (this.selectedMode === 'trial_2') {
-        if (this.selectedDifficulty === 'void') {
-          subtitle.textContent = 'All 3 hearts were pulverized by The Void Rock Golem under the Void Curse!';
-        } else {
-          subtitle.textContent = 'All 3 hearts were crushed by The Rock Golem!';
-        }
+        subtitle.textContent = isVoidCurse
+          ? 'All 3 hearts were pulverized by The Void Rock Golem under the Void Curse!'
+          : 'All 3 hearts were crushed by The Rock Golem!';
       } else {
         if (this.selectedDifficulty === 'void') {
           subtitle.textContent = 'All 3 hearts were consumed by the Void Flame Elemental (Nightmare + Void Curse).';
@@ -29538,12 +31362,15 @@ class UIManager {
       const title = this.modalVictory.querySelector('.dungeon-title');
       const subtitle = this.modalVictory.querySelector('.dungeon-subtitle');
       if (bossSlain) {
+        const isCoop = Boolean(this.game && this.game.multiplayer && this.game.multiplayer.isCoopActive);
         if (title) {
-          title.textContent = '⚔️ BOSS SLAIN IN CO-OP!';
+          title.textContent = isCoop ? '⚔️ BOSS SLAIN IN CO-OP!' : '⚔️ BOSS DEFEATED!';
           title.style.color = '#ef4444';
         }
         if (subtitle) {
-          subtitle.textContent = `You and your partner destroyed ${bossName || 'the trial boss'} in cooperative combat!`;
+          subtitle.textContent = isCoop
+            ? `You and your partner destroyed ${bossName || 'the trial boss'} in cooperative combat!`
+            : `You vanquished ${bossName || 'the trial boss'} in the arena!`;
         }
       } else {
         if (title) {
@@ -31618,10 +33445,11 @@ class UIManager {
       tier_5: 'Tier V: The Void God'
     };
     const diffNames = {
+      wilson: 'Wilson Mode',
       easy: 'Easy',
       normal: 'Normal',
       hard: 'Hard',
-      nightmare: 'Void Curse'
+      nightmare: 'Nightmare'
     };
 
     const p1VoteDisplay = document.getElementById('p1-vote-display');
@@ -32432,7 +34260,7 @@ class Game {
     this.voidGodBoss = new VoidGod(this.arena);
     this.boss = this.fireBoss;
     this.coopAttackSystem = new CoopAttackSystem(this);
-    this.attackSquareSystem = new AttackSquareSystem(this);
+    this.attackSquareSystem = null; // Stand-to-shoot Attack Square removed
     this.healthCrateSystem = (typeof HealthCrateSystem !== 'undefined') ? new HealthCrateSystem(this) : null;
     this.altarRoom = (typeof AltarRoom !== 'undefined') ? new AltarRoom(this) : null;
     this.deathAnim = null;
@@ -32563,14 +34391,31 @@ class Game {
         this.input.swapApexJustPressed = true;
       }
 
-      // Keyboard Esc toggles pause
+      // Keyboard Esc toggles pause (only if no sub-modal is currently open)
       if (e.code === 'Escape') {
+        const subModalOpen = Boolean(
+          (this.ui && this.ui.modalSettings && !this.ui.modalSettings.classList.contains('hidden')) ||
+          (this.ui && this.ui.modalSaveManager && !this.ui.modalSaveManager.classList.contains('hidden')) ||
+          (this.ui && this.ui.modalInstructions && !this.ui.modalInstructions.classList.contains('hidden'))
+        );
+        if (subModalOpen) return;
         if (this.state === 'playing' || this.state === 'altar_room') {
           this.pauseGame();
         } else if (this.state === 'paused') {
           this.resumeGame();
         }
       }
+    });
+
+    // Clear held movement keys on window blur (prevents stuck-walking bug on alt-tab)
+    window.addEventListener('blur', () => {
+      this.input.up = false;
+      this.input.down = false;
+      this.input.left = false;
+      this.input.right = false;
+      this.input.arrowLeft = false;
+      this.input.arrowRight = false;
+      this.input.shift = false;
     });
 
     window.addEventListener('keyup', (e) => {
@@ -32693,7 +34538,17 @@ class Game {
     }
 
     player.staminaDrainWalk = 0;
-    if (difficulty === 'easy') {
+    player.isWilsonMode = (difficulty === 'wilson');
+    player.wilsonHealTimer = 15.0;
+    player.dashCooldown = (difficulty === 'wilson') ? 0.15 : 0.35;
+
+    if (difficulty === 'wilson') {
+      player.staminaRegenRate = 999;
+      player.staminaDrainSprint = 0;
+      player.staminaCostDash = 0;
+      player.staminaRegenDelay = 0;
+      player.stamina = player.maxStamina;
+    } else if (difficulty === 'easy') {
       player.staminaRegenRate = 23;
       player.staminaDrainSprint = 22;
       player.staminaCostDash = 18;
@@ -32773,9 +34628,9 @@ class Game {
       this.multiplayer.player2.reset(45, 80);
       this.multiplayer.setupPlayerThemes();
     }
-    // 3 hearts for all Trials except the Void God fight (where the Void God grants 5 hearts)
-    this.player.maxHealth = 3;
-    this.player.health = 3;
+    // 8 hearts in Wilson Mode; 3 hearts for standard Trials (Void God boosts to 5 if < 5)
+    this.player.maxHealth = (difficulty === 'wilson') ? 8 : 3;
+    this.player.health = this.player.maxHealth;
     this.input.sprint = false;
 
     // Apply Ascension Path & Skill Tree Upgrades
@@ -32859,9 +34714,13 @@ class Game {
     if (this.healthCrateSystem) {
       this.healthCrateSystem.reset();
     }
+    if (window.bulletVFX) {
+      window.bulletVFX.reset();
+    }
 
-    // Spawn active boss
-    this.boss.spawn(mode, difficulty);
+    // Spawn active boss (Wilson Mode uses Easy boss difficulty!)
+    const bossDifficulty = (difficulty === 'wilson') ? 'easy' : difficulty;
+    this.boss.spawn(mode, bossDifficulty);
     this.boss.health = this.boss.maxHealth;
     this.boss.damageLagHealth = this.boss.health;
     this.boss.phantasmChainedTimer = 0;
@@ -32888,8 +34747,8 @@ class Game {
           speaker: 'The Void God',
           text: 'here take some extra hearts. Lets begin shall we?',
           onShow: () => {
-            this.player.maxHealth = 5;
-            this.player.health = 5;
+            this.player.maxHealth = Math.max(this.player.maxHealth, 5);
+            this.player.health = this.player.maxHealth;
             const activeHudPlayer = (this.multiplayer && this.multiplayer.mode === 'online_guest' && this.multiplayer.player2)
         ? this.multiplayer.player2
         : this.player;
@@ -32936,11 +34795,28 @@ class Game {
       try { this.multiplayer.conn.send({ type: 'RETURN_TO_MENU' }); } catch (e) {}
     }
     this.state = 'menu';
-    this.fireBoss.active = false;
-    this.rockGolemBoss.active = false;
-    this.conjurerBoss.active = false;
-    this.ancientBoss.active = false;
-    this.voidGodBoss.active = false;
+    this.deathAnim = null;
+    this.voidCurseActive = false;
+    this.voidCurseBannerTimer = 0;
+    if (this.arena) this.arena.isVoidCurse = false;
+    if (window.bulletVFX) window.bulletVFX.reset();
+    if (this.healthCrateSystem) this.healthCrateSystem.reset();
+
+    // Clear held movement inputs so next run never starts stuck moving
+    this.input.up = false;
+    this.input.down = false;
+    this.input.left = false;
+    this.input.right = false;
+    this.input.sprint = false;
+    this.input.shift = false;
+
+    // Deactivate all bosses and invalidate any pending setTimeout volleys
+    for (const b of [this.fireBoss, this.rockGolemBoss, this.conjurerBoss, this.ancientBoss, this.voidGodBoss]) {
+      if (b) {
+        b.active = false;
+        b._runToken = (b._runToken || 0) + 1;
+      }
+    }
     this.ui.showMenuScreen();
   }
 
@@ -32951,8 +34827,6 @@ class Game {
           if (this.boss) {
             if (this.boss.startTripleAimedLasers) this.boss.startTripleAimedLasers(this.player);
             if (this.boss.startLaserCircles) this.boss.startLaserCircles(this.player);
-            if (this.boss.startSimultaneousCrossingLasers) this.boss.startSimultaneousCrossingLasers(this.player);
-            else if (this.boss.startRandomCrossingLasers) this.boss.startRandomCrossingLasers(this.player);
           }
         }},
         { t: 180, action: () => {
@@ -32966,7 +34840,6 @@ class Game {
           if (this.boss) {
             if (this.boss.startLaserCircles) this.boss.startLaserCircles(this.player);
             if (this.boss.startArenaLaserLattice) this.boss.startArenaLaserLattice(this.player);
-            if (this.boss.startRandomCrossingLasers) this.boss.startRandomCrossingLasers(this.player);
             if (this.boss.startChaosOrbStorm) this.boss.startChaosOrbStorm(this.player);
           }
         }},
@@ -33251,6 +35124,9 @@ class Game {
       if (this.healthCrateSystem) {
         this.healthCrateSystem.update(dt, this.player, this.boss);
       }
+      if (window.bulletVFX) {
+        window.bulletVFX.update(dt);
+      }
 
       if (this.multiplayer && this.multiplayer.mode === 'online_guest') {
         // Player 1 is remotely controlled by Host. Local guest controls Player 2 in multiplayer.js!
@@ -33490,6 +35366,9 @@ class Game {
     const slowScale = da.shattered ? 0.22 : 0.08;
     if (this.healthCrateSystem) {
       this.healthCrateSystem.update(dt * slowScale, this.player, this.boss);
+    }
+    if (window.bulletVFX) {
+      window.bulletVFX.update(dt * slowScale);
     }
 
     // Phase 1 -> Phase 2: Cube shatters into tumbling geometric shards!
@@ -33815,6 +35694,11 @@ class Game {
 
     // 2. Draw active trial boss & hazards
     this.boss.draw(this.ctx, activeCam);
+
+    // 2b. Draw shared bullet disappear / pop animations
+    if (window.bulletVFX) {
+      window.bulletVFX.draw(this.ctx, activeCam);
+    }
 
     // Custom Co-Op Attack Beams, Sparks, Floating Damage & Overhead Mini Health Bar
     if (isCoop && this.coopAttackSystem) {
